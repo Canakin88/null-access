@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function owner(uid) {
+      return verified() && request.auth.uid == uid;
+    }
+    function validAlias(alias) {
+      return alias is string && alias.matches('^[a-z0-9_-]{3,20}$');
+    }
+    function validAvatar(avatar) {
+      return avatar in ['ghost', 'cipher', 'raven', 'pulse', 'spectre', 'nova'];
+    }
+    function profileShape(d) {
+      return d.keys().hasOnly(['alias','avatar','visibility','createdAt','updatedAt'])
+        && d.keys().hasAll(['alias','avatar','visibility','createdAt','updatedAt'])
+        && validAlias(d.alias) && validAvatar(d.avatar)
+        && d.visibility == 'private'
+        && d.createdAt is timestamp && d.updatedAt == request.time;
+    }
+    function saveShape(d) {
+      return d.keys().hasOnly(['schema','revision','payload','updatedAt'])
+        && d.keys().hasAll(['schema','revision','payload','updatedAt'])
+        && d.schema == 1 && d.revision is int && d.revision >= 1
+        && d.payload is string && d.payload.size() <= 200000
+        && d.updatedAt == request.time;
+    }
+
+    // Alias and profile must be created atomically. No alias enumeration or takeover.
+    match /aliases/{alias} {
+      allow create: if verified() && validAlias(alias)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.keys().hasAll(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/players/$(request.auth.uid)).data.alias == alias;
+      allow read, update, delete: if false;
+    }
+
+    match /players/{uid} {
+      allow get: if owner(uid);
+      allow list: if false;
+      allow create: if owner(uid) && profileShape(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/aliases/$(request.resource.data.alias)).data.uid == uid;
+      allow update: if owner(uid) && profileShape(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar','updatedAt'])
+        && request.resource.data.alias == resource.data.alias
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      match /saves/{saveId} {
+        allow get: if owner(uid) && saveId == 'campaign';
+        allow list: if false;
+        allow create: if owner(uid) && saveId == 'campaign'
+          && exists(/databases/$(database)/documents/players/$(uid))
+          && saveShape(request.resource.data) && request.resource.data.revision == 1;
+        allow update: if owner(uid) && saveId == 'campaign'
+          && exists(/databases/$(database)/documents/players/$(uid))
+          && saveShape(request.resource.data)
+          && request.resource.data.revision == resource.data.revision + 1;
+        allow delete: if false;
+      }
+    }
+
+    // Reserved for a future server-verified leaderboard. No client score submissions.
+    match /leaderboards/{document=**} {
+      allow read, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
