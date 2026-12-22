@@ -1,0 +1,18 @@
+<section class="net-panel" aria-labelledby="netTitle">
+ <header class="net-heading"><div><h3 id="netTitle">Network map</h3><span class="net-sub">GHOST investigation · simulated network</span></div><div class="net-counter"><span class="net-indicator" aria-hidden="true"></span><strong id="netSecured">0 / 5 secured</strong></div></header>
+ <div class="net-map" role="group" aria-label="Five fictional campaign network nodes">
+  <canvas id="netCanvas" width="920" height="390" aria-hidden="true"></canvas>
+  <div class="net-scan" aria-hidden="true"></div>
+  <span class="net-corner net-corner-tl" aria-hidden="true"></span><span class="net-corner net-corner-br" aria-hidden="true"></span>
+  <button type="button" class="net-node" id="netNode1" style="--nx:17%;--ny:33%" aria-pressed="true" aria-label="Chapter 1: Workstation"><span>01</span></button>
+  <button type="button" class="net-node" id="netNode2" style="--nx:31%;--ny:69%" aria-pressed="false" aria-label="Chapter 2: Underground"><span>02</span></button>
+  <button type="button" class="net-node" id="netNode3" style="--nx:49%;--ny:29%" aria-pressed="false" aria-label="Chapter 3: Digital Shadows"><span>03</span></button>
+  <button type="button" class="net-node" id="netNode4" style="--nx:65%;--ny:48%" aria-pressed="false" aria-label="Chapter 4: Project Obsidian"><span>04</span></button>
+  <button type="button" class="net-node" id="netNode5" style="--nx:83%;--ny:35%" aria-pressed="false" aria-label="Chapter 5: Last Transmission"><span>05</span></button>
+ </div>
+ <div class="net-legend" aria-label="Map legend"><span><i class="net-key net-key-active" aria-hidden="true"></i> Active</span><span><i class="net-key net-key-secured" aria-hidden="true"></i> Secured</span><span><i class="net-key net-key-locked" aria-hidden="true"></i> Locked</span></div>
+ <div class="net-details">
+  <div role="status" aria-live="polite" aria-atomic="true"><div class="net-selected"><strong id="netNodeName">01 · Workstation</strong><span id="netNodeState" class="net-status">Active</span></div><p id="netNodeDescription">0 / 4 missions complete</p></div>
+  <button type="button" id="netOpenChapter">Open chapter</button>
+ </div>
+</section>
