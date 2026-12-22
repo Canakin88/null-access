@@ -1,0 +1,33 @@
+/* Stage 4B financial interfaces use the existing responsive NULL//OS design tokens. */
+.fin-screen{display:grid;gap:14px;min-width:0}
+.fin-screen h2,.fin-screen h3{margin:0;padding:0 0 7px;border:0;text-transform:none;letter-spacing:0;color:var(--text);font-size:1.04em}
+.fin-screen h2{font-size:1.25em;color:var(--green)}
+.fin-screen p{margin:6px 0;overflow-wrap:anywhere}
+.fin-card{display:grid;gap:9px;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:14px}
+.fin-card summary{cursor:pointer;font-weight:650;color:var(--cyan)}
+.fin-status{padding:10px 12px;border:1px solid var(--green);border-radius:8px;color:var(--green);font:600 .85em/1.5 var(--mono);overflow-wrap:anywhere}
+.fin-status:not([data-state="current"]):not([data-state="won"]){border-color:var(--amber);color:var(--amber);background:#292016}
+.fin-status[data-state="bankrupt"],.fin-status[data-state="critical"]{border-color:var(--red);color:var(--red);background:#29191d}
+.fin-line{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.fin-line strong{font-family:var(--mono);font-size:.87em;text-align:right;max-width:100%;overflow-wrap:anywhere}
+.fin-card progress{width:100%;height:13px;accent-color:var(--green)}
+.fin-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.fin-inputs label,.fin-card label{display:grid;gap:5px;color:var(--muted);font-size:.85em}
+.fin-card input,.fin-card select{width:100%;min-width:0}
+.fin-table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}
+.fin-table{width:100%;border-collapse:collapse;font: .78em/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.fin-table th,.fin-table td{padding:8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.fin-table th:first-child,.fin-table td:first-child{text-align:left}
+.fin-table th{color:var(--cyan);background:var(--bg)}
+.fin-ledger{max-height:370px;overflow:auto;display:grid;gap:5px;overscroll-behavior:contain}
+.fin-ledger-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px;font:.79em/1.45 var(--mono);min-width:0}
+.fin-ledger-row span{flex:1;min-width:min(160px,100%);overflow-wrap:anywhere}.fin-ledger-row small{color:var(--muted);font-size:.9em}
+.fin-negative,.fin-warn b{color:var(--amber)!important}.fin-positive{color:var(--green)}
+.fin-recovery-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0;background:var(--bg)}
+.fin-recovery-card>div{min-width:0}.fin-recovery-card strong{font-size:.89em}.fin-recovery-card p,.fin-recovery-card small{font-size:.78em;color:var(--muted)}
+.fin-recovery-card button{flex:none;min-height:44px}
+.fin-recovery-task{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.fin-recovery-task pre,.fin-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);color:var(--cyan);background:var(--bg);padding:11px;border-radius:8px;margin:0}
+#finHudStatus{color:var(--amber);font-size:.75em;font-weight:650;overflow-wrap:anywhere}
+#finContext{color:var(--muted);font-size:.82em;line-height:1.45}
+@media(max-width:850px),(pointer:coarse) and (max-width:1100px){.fin-card{padding:11px}.fin-recovery-card{align-items:flex-start}.fin-screen button{min-height:44px}.fin-line strong{text-align:left}}
