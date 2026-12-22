@@ -254,6 +254,10 @@ body:not([data-ui-scale="100"]) .top,body:not([data-ui-scale="100"]) .leftcol,bo
 .ticker-label{font-family:var(--mono);font-size:.72em;color:var(--cyan);flex:none}.ui-profile{display:grid;gap:3px;overflow-wrap:anywhere}.top .header-actions{min-width:0}.ui-dialog,.story05{margin:auto}.story05{margin:0}.ui-dialog input{min-width:0}.studio .code-shell pre{overflow-wrap:normal;white-space:pre;word-break:normal;border:0;border-radius:0}
 @media(min-width:851px) and (pointer:fine){#osDock{position:sticky;bottom:0;z-index:94}.shell{padding-bottom:16px}}
 
+/* Keep floating titlebars above the sticky shell; activity remains visible. */
+.toast-stack{z-index:1000}
+@media(max-width:360px){.top{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.brand{letter-spacing:.025em;overflow-wrap:anywhere}.header-actions{gap:4px}#uiNoticeBell{font-size:.68em}.header-actions #accountOpen{max-width:100px}}
+
 </style></head><body><div id="bootWarning" class="boot-warning" role="status">Starting game… If this message stays visible, open the game in a full browser (Safari or Chrome), not a file preview. JavaScript must be enabled.</div><div class="shell">
 <a class="skip-link" href="#uiWorkspace">Skip to workspace</a>
 <header class="top"><div class="brand-block"><div class="brand">NULL<span>//</span>ACCESS</div><div class="brand-sub">NULL//OS · BUILD 0.7A DEV</div></div>
@@ -807,7 +811,7 @@ function uiInit(){
 }
 
 const osApps={desktop:'Mission Control',game:'Terminal',tasks:'Missions',contracts:'Contracts',upgrades:'Marketplace',studio:'Code Studio',campaign:'Investigation & Finance',academy:'Academy',dictionary:'Reference',intel:'Intel',feed:'Signals',profile:'Profile',filemanager:'Files',mailbox:'Mailbox',securechat:'Secure Chat',ossettings:'Settings'};
-const osOpen=new Set(['desktop','game']);let osZ=30,osFolder='/home/rookie',osSelected='';const osMobile=matchMedia('(max-width:850px), (pointer:coarse) and (max-width:1100px)');let osPrefs={theme:'matrix',wall:'default'};osPrefs=cleanPrefs(safeRead(GUEST_KEYS.prefs));
+const osOpen=new Set(['desktop','game']);let osZ=110,osFolder='/home/rookie',osSelected='';const osMobile=matchMedia('(max-width:850px), (pointer:coarse) and (max-width:1100px)');let osPrefs={theme:'matrix',wall:'default'};osPrefs=cleanPrefs(safeRead(GUEST_KEYS.prefs));
 function osApply(){document.body.dataset.osTheme=osPrefs.theme;document.body.dataset.osWall=osPrefs.wall;$('osTheme').value=osPrefs.theme;$('osWall').value=osPrefs.wall;try{if(accountHydrating)return;if(accountSlot){window.NullAccountCheckpoint?.();return;}localStorage.setItem(GUEST_KEYS.prefs,JSON.stringify(osPrefs))}catch(e){}}
 function osButton(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
 function osDockRender(){uiRenderDock()}
