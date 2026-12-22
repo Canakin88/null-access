@@ -1,0 +1,57 @@
+/* ImageGen atlas: four original cinematic frames, packed into a single efficient embedded WebP. */
+:root{--c7-atlas:url("@ATLAS_DATA@")}
+.c7-portrait,.c7-story-frame{background-image:var(--c7-atlas);background-repeat:no-repeat;background-size:200% 200%;background-position:0 0;background-color:#0b1c23}
+.c7-relay{position:fixed;right:16px;bottom:18px;z-index:94;width:min(355px,calc(100vw - 32px));max-height:min(410px,50dvh);overflow:auto;border:1px solid #337c88;border-radius:12px;background:#0a1821;color:#e3f3f5;box-shadow:0 12px 35px #000b;padding:12px;font-family:var(--sans);accent-color:#58f6ac}
+.c7-relay-top{display:flex;align-items:center;gap:10px;min-width:0}
+.c7-portrait{width:80px;aspect-ratio:16/9;flex:none;border:1px solid #42b6c4;border-radius:7px}
+.c7-relay-summary{min-width:0;flex:1;display:grid;gap:2px;overflow-wrap:anywhere}
+.c7-relay-name{font-family:var(--mono);letter-spacing:.07em;color:#6be1e6;font-size:.73rem}
+#c7ModeBadge{color:#d6bb84;letter-spacing:0;font-size:.7rem;margin-left:4px}
+#c7RelayTitle{font-size:.92rem;line-height:1.2}
+#c7RelayProgress{font-size:.76rem;color:#aad0d5}#c7RelayMini{display:none;font-size:.73rem;line-height:1.25;color:#e4f6f7;overflow-wrap:anywhere}.c7-relay[data-collapsed="true"] #c7RelayMini{display:block;max-height:2.5em;overflow:hidden}
+#c7QuickSpeak,#c7RelayToggle{width:44px;min-height:44px;padding:4px;flex:none}
+#c7RelayNext{margin:8px 0;font-size:.88rem;line-height:1.45;color:#e4f6f7;overflow-wrap:anywhere}
+.c7-relay-hint{margin:6px 0;padding:7px;border-left:2px solid #e7ae60;color:#f2d5a5;font-size:.79rem;line-height:1.4;overflow-wrap:anywhere}
+.c7-relay-actions{display:flex;flex-wrap:wrap;gap:5px}
+.c7-relay-actions button{min-height:44px;padding:6px 10px;font-size:.78rem}
+.c7-relay-small{margin:4px 0 0;color:#a6c2c8;font-size:.72rem;line-height:1.3}
+.c7-relay-small:empty{display:none}
+.c7-relay[data-collapsed="true"]{padding:7px 10px;width:min(320px,calc(100vw - 24px))}
+.c7-relay[data-collapsed="true"] #c7RelayDetails{display:none}
+.c7-relay[data-collapsed="true"] .c7-portrait{width:60px}
+.c7-relay[data-collapsed="true"] #c7RelayStatus{display:none}
+#story05[data-c7-intro="true"]{background:radial-gradient(ellipse at 30% 0,#0e2830,#02070d 70%)}
+#story05[data-c7-intro="true"] #matrixBack{opacity:.15}
+#story05[data-c7-intro="true"] article{width:min(780px,100%);background:rgba(5,14,20,.96);padding:clamp(12px,2.5vw,25px);border:1px solid #274c57;border-radius:12px;margin:auto}
+.c7-story-frame{width:100%;aspect-ratio:16/9;border-radius:8px;border:1px solid #315b66}
+.c7-story-frame[data-scene="0"]{background-position:0 0}
+.c7-story-frame[data-scene="1"]{background-position:100% 0}
+.c7-story-frame[data-scene="2"]{background-position:0 100%}
+.c7-story-frame[data-scene="3"]{background-position:100% 100%}
+#story05[data-c7-intro="true"] #storyTitle{margin:.65em 0 .25em}
+#story05[data-c7-intro="true"] #storyText{font-size:clamp(.95rem,2.4vw,1.13rem);line-height:1.45;margin:6px 0 12px;min-height:3em}
+.c7-intro-mode{margin:9px 0;padding:8px 10px;border:1px solid #33565f;border-radius:8px;display:grid;gap:5px;grid-template-columns:1fr minmax(0,1.7fr);align-items:center}
+.c7-intro-mode label{font-size:.875rem;color:#c0e0e5}
+.c7-intro-mode select{min-height:44px;max-width:100%;width:100%}
+.c7-intro-mode p{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.35}
+.c7-story-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.c7-story-controls button,.story-actions button{min-height:44px}
+#c7SceneCount{font-family:var(--mono);font-size:.82rem;color:#9bcbd2;margin-right:auto}
+#c7IntroModeArea[hidden],#c7StoryControls[hidden],#c7RelayHint[hidden],#c7RelayAction[hidden]{display:none!important}
+@media(max-width:850px),(pointer:coarse) and (max-width:1100px){
+ .c7-relay{bottom:calc(79px + env(safe-area-inset-bottom));right:8px;width:min(355px,calc(100vw - 16px));max-height:36dvh;padding:9px}
+ .c7-relay[data-collapsed="true"]{width:min(330px,calc(100vw - 16px))}
+ .c7-relay[data-collapsed="true"] #c7RelayTitle{font-size:.8rem}
+ .shell{padding-bottom:calc(167px + env(safe-area-inset-bottom))}
+ /* While the phone keyboard is in use, avoid covering the terminal/editor. */
+ body:has(#command:focus) .c7-relay,body:has(#stCode:focus) .c7-relay,body:has(#rcCode:focus) .c7-relay{max-height:74px;padding:6px;width:min(300px,calc(100vw - 16px));overflow:hidden}
+ body:has(#command:focus) #c7RelayDetails,body:has(#stCode:focus) #c7RelayDetails,body:has(#rcCode:focus) #c7RelayDetails{display:none}
+ #story05[data-c7-intro="true"]{padding:10px}
+ #story05[data-c7-intro="true"] article{padding:12px}
+ .c7-intro-mode{grid-template-columns:1fr}
+ .c7-intro-mode p{grid-column:auto}
+ .c7-story-controls{gap:5px}
+ .c7-story-controls button{font-size:.8rem;padding:8px}
+}
+@media(max-height:500px) and (orientation:landscape){.c7-relay{max-height:42dvh}.c7-story-frame{max-height:44dvh;aspect-ratio:auto;height:44dvh;background-size:200% 200%;width:auto;max-width:calc(44dvh * 16/9);margin:auto}}
+@media(prefers-reduced-motion:reduce){.c7-story-frame{transition:none}}
