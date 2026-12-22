@@ -1,0 +1,83 @@
+DETERMINISTIC CAMPAIGN COMPARISONS (normal market unless specified; deliberate virtual stress delays are test fixtures)
+┌─────────┬─────────────────────────┬─────┬────────┬──────────┬───────────┬─────────┬───────┬────────┬───────────┬───────┬──────────────┬──────────┬──────────┬───────┐
+│ (index) │ name                    │ day │ quests │ cash     │ buffer    │ arrears │ score │ streak │ emergency │ final │ restructured │ interest │ bankrupt │ hire  │
+├─────────┼─────────────────────────┼─────┼────────┼──────────┼───────────┼─────────┼───────┼────────┼───────────┼───────┼──────────────┼──────────┼──────────┼───────┤
+│ 0       │ 'standard'              │ 70  │ 20     │ 44755    │ 4755      │ 0       │ 680   │ 0      │ 0         │ 0     │ false        │ 0        │ false    │ true  │
+│ 1       │ 'standardRental'        │ 70  │ 20     │ 43700    │ 3700      │ 0       │ 680   │ 0      │ 0         │ 0     │ false        │ 0        │ false    │ true  │
+│ 2       │ 'expert'                │ 70  │ 20     │ 40031    │ 31        │ 0       │ 680   │ 0      │ 0         │ 0     │ false        │ 0        │ false    │ true  │
+│ 3       │ 'expertRecovery'        │ 70  │ 20     │ 40031    │ 31        │ 0       │ 680   │ 0      │ 0         │ 0     │ false        │ 0        │ false    │ true  │
+│ 4       │ 'expertFinance'         │ 70  │ 20     │ 40193.5  │ 193.5     │ 0       │ 728   │ 0      │ 0         │ 0     │ false        │ 37.5     │ false    │ true  │
+│ 5       │ 'expertFinanceRecovery' │ 70  │ 20     │ 40193.5  │ 193.5     │ 0       │ 728   │ 0      │ 0         │ 0     │ false        │ 37.5     │ false    │ true  │
+│ 6       │ 'stress'                │ 91  │ 20     │ 39340.41 │ -659.59   │ 0       │ 700   │ 0      │ 0         │ 0     │ false        │ 53.59    │ false    │ false │
+│ 7       │ 'stressRecovery'        │ 93  │ 20     │ 40640.41 │ 640.41    │ 0       │ 700   │ 0      │ 0         │ 1     │ false        │ 53.59    │ false    │ true  │
+│ 8       │ 'bridge'                │ 42  │ 4      │ 0        │ -42335.36 │ 2322.5  │ 468   │ 3      │ 0         │ 0     │ false        │ 52.5     │ true     │ false │
+│ 9       │ 'bridgeRecovery'        │ 109 │ 20     │ 40827.07 │ 827.07    │ 0       │ 529   │ 2      │ 2         │ 3     │ true         │ 108.93   │ false    │ true  │
+│ 10      │ 'severe'                │ 42  │ 3      │ 0        │ -42800.36 │ 2787.5  │ 468   │ 3      │ 0         │ 0     │ false        │ 52.5     │ true     │ false │
+│ 11      │ 'severeRecovery'        │ 49  │ 3      │ 0        │ -43243.93 │ 3035.59 │ 440   │ 3      │ 1         │ 0     │ true         │ 67.5     │ true     │ false │
+└─────────┴─────────────────────────┴─────┴────────┴──────────┴───────────┴─────────┴───────┴────────┴───────────┴───────┴──────────────┴──────────┴──────────┴───────┘
+A negative buffer before Q20 is NOT a comparable endgame shortfall. No real-time idle delay charges.
+1,000 seeded market sequences per fixed strategy; not player win probabilities
+┌─────────┬─────────────────────────┬──────┬──────┬──────────┬──────────┬───────────┬──────────────┬──────┬───────────────────┐
+│ (index) │ name                    │ runs │ hire │ bankrupt │ finished │ emergency │ restructured │ post │ medianFinalBuffer │
+├─────────┼─────────────────────────┼──────┼──────┼──────────┼──────────┼───────────┼──────────────┼──────┼───────────────────┤
+│ 0       │ 'standard'              │ 1000 │ 1000 │ 0        │ 1000     │ 0         │ 0            │ 0    │ 4616              │
+│ 1       │ 'standardRental'        │ 1000 │ 1000 │ 0        │ 1000     │ 0         │ 0            │ 0    │ 3561              │
+│ 2       │ 'expert'                │ 1000 │ 349  │ 0        │ 1000     │ 0         │ 0            │ 0    │ -183              │
+│ 3       │ 'expertRecovery'        │ 1000 │ 1000 │ 0        │ 1000     │ 0         │ 0            │ 651  │ 706               │
+│ 4       │ 'expertFinance'         │ 1000 │ 485  │ 0        │ 1000     │ 0         │ 0            │ 0    │ -16.5             │
+│ 5       │ 'expertFinanceRecovery' │ 1000 │ 1000 │ 0        │ 1000     │ 0         │ 0            │ 515  │ 653.29            │
+│ 6       │ 'bridge'                │ 1000 │ 0    │ 988      │ 12       │ 0         │ 0            │ 0    │ -4729.56          │
+│ 7       │ 'bridgeRecovery'        │ 1000 │ 654  │ 247      │ 753      │ 1000      │ 1000         │ 753  │ 571.07            │
+│ 8       │ 'severe'                │ 1000 │ 0    │ 1000     │ 0        │ 0         │ 0            │ 0    │ null              │
+│ 9       │ 'severeRecovery'        │ 1000 │ 0    │ 1000     │ 0        │ 1000      │ 1000         │ 0    │ null              │
+└─────────┴─────────────────────────┴──────┴──────┴──────────┴──────────┴───────────┴──────────────┴──────┴───────────────────┘
+Chapter checkpoint retry example: {
+  before: { day: 42, completed: 4, status: 'bankrupt' },
+  available: [ 1 ]
+}
+Confirmed restart: { ok: true, chapter: 1, day: 0, completed: 0 } { cash: 1000, credit: 600, arrears: 0, restarts: 1 }
+Unpaid obligations example, no quest activity (synthetic time stress): [
+  { day: 7, arrears: 0, streak: 0, cash: 150 },
+  { day: 14, arrears: 700, streak: 1, cash: 0 },
+  { day: 21, arrears: 1550, streak: 2, cash: 0 },
+  { day: 28, arrears: 2400, streak: 3, cash: 0 }
+]
+
+FOCUSED STAGE 3 REGRESSION
+PASS starting state, score, calendar and checkpoint match Stage 2
+PASS paid first week; one unpaid weekly close enters distress
+PASS second weekly close critical; precisely third bankrupt
+PASS midweek loan arrears warn immediately but count only at weekly close
+PASS complete cure between boundaries resets count; next unpaid close starts at one
+PASS partial payment never resets consecutive-week streak
+PASS same-day full cure and new unpaid weekly bill start a fresh episode
+PASS failed actions and previews never advance time or mutate state
+PASS emergency settlement deducts fee first, then pays overdue operating cost
+PASS emergency contracts locked when solvent, or before unlock, and single use
+PASS successful core quest can clear arrears without purchasing equipment
+PASS reward on third weekly closing day can prevent bankruptcy
+PASS bankruptcy before a quest settlement interrupts mission, no reward
+PASS bankruptcy blocks every financial and campaign action
+PASS restart requires explicit confirmation; bankrupt save persists on reload
+PASS solvent chapter checkpoint includes original debt, cash, score and seed
+PASS checkpoint captures only a solvent chapter boundary; no duplicate checkpoints
+PASS restore earlier checkpoint discards later snapshots and rewards
+PASS restructuring only for overdue principal and only once
+PASS restructure reschedules principal, retains interest, operating arrears, rate and cash
+PASS restructuring plus recovery income can cure obligations then resume repayment
+PASS restructure does not reset streak when operating or interest arrears remain
+PASS restructuring can cure principal-only arrears without fake income or cure points
+PASS permanent use of restructuring survives save/reload; restored checkpoint rewinds it only with entire timeline
+PASS final contracts unavailable during campaign and when detective already affordable
+PASS endgame funding shortfall can be cured by one bounded recovery contract
+PASS all final contracts are finite, fees and additional weekly bills charged
+PASS final contracts cannot be farmed when paying outstanding debt would suffice
+PASS invalid saved version and duplicate recovery ids rejected
+PASS save/reload does not repeat weekly bills, roll market or double rewards
+PASS normal paths preserve all Stage 2 economy balances and scores
+PASS 1,000 seeded Standard paths preserve Stage 2 and never use recovery
+PASS 1,000 seeded Expert finance paths unchanged except explicitly chosen recovery
+PASS unsafe chapter boundary is not checkpointed and older safe checkpoint remains available
+PASS checkpoint preserves completed recovery contract usage; rewind cannot duplicate its income
+PASS checkpoint corruption rejected rather than silently restoring mismatched history
+PASS 36/36 focused Stage 3 tests, including 2,000 seeded comparisons.
