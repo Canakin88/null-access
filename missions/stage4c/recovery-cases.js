@@ -1,0 +1,45 @@
+// Original synthetic teaching fixtures. All amounts are fictional; no live host or real user data.
+// Each Python solution defines solve(path) and returns a scalar; SQL returns one scalar cell.
+const rcCases={
+ E1:{lang:'python',level:'Beginner',brief:'RELAY // A corrupted relay log threatens a small client contract. Recover the marker without altering the evidence.',
+  task:'Read the CSV file and return the marker from the record with status CORRUPT.',
+  skills:'CSV reading · comparison · return values',
+  starter:'import csv\n\ndef solve(path):\n    # Read the rows and return the matching marker.\n    pass\n',
+  hints:['Use csv.DictReader to read named columns.','Loop over the rows and compare row["status"] to "CORRUPT".','Return row["marker"] from inside the matching if block.'],
+  datasets:[{csv:'time,relay,status,marker\n08:01,relay-1,VERIFIED,RED\n08:02,relay-2,CORRUPT,BLUE\n08:03,relay-3,VERIFIED,AMBER\n',expected:'BLUE'},{csv:'time,relay,status,marker\n09:00,relay-4,CORRUPT,VIOLET\n09:01,relay-5,VERIFIED,GREEN\n',expected:'VIOLET'}]},
+ E2:{lang:'sql',level:'Beginner',brief:'FINANCE DESK // The incident register does not reconcile. Identify the open obligations so a client can close their books.',
+  task:'Return one cell containing the sum of amount for records with status open.',
+  skills:'SELECT · WHERE · SUM',
+  starter:'-- Table: incidents(id INTEGER, status TEXT, amount INTEGER)\nSELECT * FROM incidents;\n',
+  hints:['Inspect the status and amount columns.','Use WHERE to keep open records.','Use SUM(amount) instead of * in the SELECT clause.'],
+  table:'incidents',columns:[['id','INTEGER'],['status','TEXT'],['amount','INTEGER']],
+  datasets:[{rows:[[1,'open',140],[2,'closed',900],[3,'open',260],[4,'closed',120]],expected:400},{rows:[[7,'closed',999],[8,'open',315],[9,'open',80],[10,'open',12]],expected:407}]},
+ E3:{lang:'python',level:'Intermediate',brief:'RELAY // A monitoring feed is dropping samples. Replace the broken quality check with a reusable analysis function.',
+  task:'Read the sample CSV via the provided path and return the number of records whose numeric value is zero.',
+  skills:'CSV · integer conversion · counting',
+  starter:'import csv\n\ndef solve(path):\n    # Count the zero-valued samples.\n    count = 0\n    return count\n',
+  hints:['The value column is read as text by DictReader.','Convert the value with int() before comparing to zero.','Increase count by one for each zero, then return count.'],
+  datasets:[{csv:'sample,value\n1,2\n2,0\n3,5\n4,0\n5,3\n6,0\n',expected:3},{csv:'sample,value\n1,0\n2,8\n3,0\n4,2\n5,0\n6,0\n7,1\n',expected:4}]},
+ P1:{lang:'python',level:'Intermediate',brief:'CROSS // The investigator needs a clean archive index before accepting the last evidence package. Find the invalid archive entry.',
+  task:'Compare expected and actual checksums in the archive CSV; return the identifier of the one mismatched archive.',
+  skills:'CSV · comparing columns · reusable functions',
+  starter:'import csv\n\ndef solve(path):\n    # Return the identifier, not the checksum.\n    pass\n',
+  hints:['Read the CSV using the provided path.','Compare expected_checksum and actual_checksum for each row.','Return row["archive"] when the checksum columns differ.'],
+  datasets:[{csv:'archive,expected_checksum,actual_checksum\narchive-a,31,31\narchive-b,74,47\narchive-c,83,83\n',expected:'archive-b'},{csv:'archive,expected_checksum,actual_checksum\narchive-z,19,19\narchive-q,62,26\narchive-k,81,81\n',expected:'archive-q'}]},
+ P2:{lang:'sql',level:'Intermediate',brief:'CROSS // A client will fund the evidence transfer if the flagged-payment register can be reconciled. The table contains only synthetic data.',
+  task:'Return one cell containing the total amount of flagged payments (flagged = yes), across all regions.',
+  skills:'Aggregation · filters · ignoring irrelevant columns',
+  starter:'-- Table: payments(id INTEGER, region TEXT, flagged TEXT, amount INTEGER)\nSELECT region, amount FROM payments;\n',
+  hints:['Only the flagged and amount columns affect the answer.','Filter flagged rows using WHERE.','Aggregate with SUM(amount) and do not GROUP BY region.'],
+  table:'payments',columns:[['id','INTEGER'],['region','TEXT'],['flagged','TEXT'],['amount','INTEGER']],
+  datasets:[{rows:[[1,'north','yes',1250],[2,'south','no',300],[3,'north','yes',875],[4,'west','yes',450]],expected:2575},{rows:[[1,'west','no',9000],[2,'north','yes',315],[3,'south','yes',610],[4,'north','yes',120]],expected:1045}]},
+ P3:{lang:'python',level:'Advanced',brief:'CROSS // Before the detective can use the reconstructed trail, produce an independent failed-record count across two sealed evidence batches.',
+  task:'Read the CSV and return the number of distinct record IDs that have at least one fail event. Repeated failures for the same ID count once. Ignore ok and skipped events.',
+  skills:'CSV · sets · deduplication · validation',
+  starter:'import csv\n\ndef solve(path):\n    # Count only failed records.\n    pass\n',
+  hints:['The first row contains column names, not an event.','Compare the status exactly to "fail"; ignore skipped and ok.','Add matching row["record"] values to a set, then return len(the_set).'],
+  datasets:[{csv:'record,status\n1,ok\n2,fail\n3,ok\n4,fail\n5,fail\n6,ok\n7,fail\n8,skipped\n2,fail\n5,fail\n',expected:4},{csv:'record,status\n1,skipped\n2,fail\n3,ok\n4,skipped\n5,ok\n6,fail\n6,fail\n',expected:2}]}
+};
+function rcPublicDataset(id){const c=rcCases[id],d=c.datasets[0];return c.lang==='python'?d.csv:c.columns.map(col=>col[0]).join(',')+'\n'+d.rows.map(row=>row.join(',')).join('\n');}
+function rcInput(id){const c=rcCases[id];return {lang:c.lang,table:c.table||null,columns:c.columns||null,datasets:c.datasets.map(d=>c.lang==='python'?{csv:d.csv}:{rows:d.rows})};}
+function rcValidate(id,results){const c=rcCases[id];return !!c&&Array.isArray(results)&&results.length===c.datasets.length&&c.datasets.every((d,i)=>typeof results[i]===typeof d.expected&&results[i]===d.expected);}
