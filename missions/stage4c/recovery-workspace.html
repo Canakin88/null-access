@@ -1,0 +1,15 @@
+<div id="rcWorkspace" class="pad studio rc-workspace" hidden>
+ <div class="ui-row ui-spread"><div><p class="ui-kicker" id="rcLabel"></p><h3 id="rcTitle"></h3></div><button id="rcExit" type="button">Return to Finance</button></div>
+ <p id="rcBrief"></p><div class="rc-skill" id="rcSkills"></div>
+ <div class="rc-grid"><section class="rc-panel"><h3>Objective</h3><p id="rcTask"></p><p id="rcInstruction" class="dim"></p></section><section class="rc-panel"><h3>Source data · Dataset 1</h3><pre id="rcData"></pre><p class="dim">A second dataset is withheld until validation. Your solution must generalize.</p></section></div>
+ <label id="rcFile" for="rcCode">Recovery source</label>
+ <div class="code-shell"><pre id="rcHighlight" aria-hidden="true"></pre><textarea id="rcCode" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="24000" aria-label="Recovery source code"></textarea></div>
+ <div class="studio-controls"><button id="rcIndent" type="button">Indent</button><button id="rcRun" type="button" class="ui-action">Run &amp; validate</button><button id="rcStop" type="button" disabled>Stop</button><button id="rcReset" type="button">Reset draft</button><button id="rcHint" type="button">Reveal hint</button></div>
+ <p id="rcHintText" class="ui-hint">Hints are free and reveal the method, not the result.</p>
+ <details class="rc-panel"><summary>Programming reference</summary><p>Python: define a function that returns the result. The runner supplies the file path. For example:</p><pre>def solve(path):
+    with open(path) as file:
+        return len(file.readlines())</pre><p>SQL: one scalar can be a count or total. For example, on a fictional books table:</p><pre>SELECT COUNT(*) FROM books
+WHERE available = 'yes';</pre><p class="dim">These are examples, not mission solutions. Use the actual columns and objective above.</p></details>
+ <p id="rcStatus" role="status" aria-live="polite">Ready</p><pre id="rcOutput" aria-live="polite"></pre>
+ <section class="rc-panel"><h3>Settlement</h3><p id="rcForecast"></p><button id="rcSettle" class="ui-action" type="button" disabled>Settle verified contract</button><p class="dim">Only settlement advances virtual time. Recovery drafts are temporary; the original campaign files are not changed.</p></section>
+</div>
