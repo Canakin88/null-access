@@ -1,0 +1,14 @@
+<aside id="c7Relay" class="c7-relay" aria-label="RELAY mission assistant">
+ <div class="c7-relay-top">
+  <div class="c7-portrait" role="img" aria-label="RELAY, your mission handler"></div>
+  <div class="c7-relay-summary"><span class="c7-relay-name">RELAY <span id="c7ModeBadge"></span></span><strong id="c7RelayTitle">Mission assistant</strong><span id="c7RelayProgress" class="dim"></span><span id="c7RelayMini"></span></div>
+  <button type="button" id="c7QuickSpeak" aria-label="Speak current mission" title="Speak current mission">▶</button>
+  <button type="button" id="c7RelayToggle" aria-expanded="true" aria-controls="c7RelayDetails" aria-label="Collapse mission assistant">−</button>
+ </div>
+ <div id="c7RelayDetails">
+  <p id="c7RelayNext" aria-live="polite"></p>
+  <p id="c7RelayHint" class="c7-relay-hint" hidden></p>
+  <div class="c7-relay-actions"><button type="button" id="c7Read">Speak</button><button type="button" id="c7AutoVoice" aria-pressed="false">Voice off</button><button type="button" id="c7RelayHintButton">Hint</button><button type="button" id="c7RelayAction" hidden>Use command</button></div>
+ </div>
+ <p class="c7-relay-small" id="c7RelayStatus" role="status"></p>
+</aside>
