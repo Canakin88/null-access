@@ -1,0 +1,23 @@
+/* Stage 4C: dedicated, temporary recovery workspace and interactive sector dossier. */
+#rcWorkspace[hidden],#rcPractice[hidden],#rcSettlement[hidden]{display:none!important}
+.rc-workspace{display:grid;gap:12px}
+.rc-workspace h3,.rc-panel h3{margin:0 0 6px}
+.rc-workspace p{margin:4px 0}
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rc-panel{border:1px solid var(--border,#29434c);border-radius:8px;padding:12px;min-width:0;background:rgba(6,23,29,.68)}
+.rc-panel pre,#rcOutput{max-height:210px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.rc-skill{color:var(--cyan,#67d9e8);font-size:.875em}
+#rcStatus[data-state="pass"]{color:#64f3bc;font-weight:700}
+#rcStatus[data-state="fail"]{color:#ffb36b}
+#rcStatus[data-state="busy"]{color:var(--cyan,#67d9e8)}
+.rc-panel #rcSettle{margin-top:8px}
+.rc-map-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.rc-map-ops button{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0;text-align:left;white-space:normal;padding:9px;font-size:.81em}
+.rc-map-ops button[data-state="secured"]{border-color:#286b7c}
+.rc-map-ops button[data-state="active"]{border-color:#3ad4a0}
+.rc-map-ops small{font-size:.85em;color:var(--muted,#a1bbc4);flex:none}
+.rc-map-ops button:disabled{opacity:.62}
+.rc-dossier{border-left:2px solid var(--cyan,#67d9e8);padding:10px 12px;background:rgba(11,29,39,.7);margin:10px 0}
+.rc-dossier p{margin:4px 0}.rc-dossier .dim{font-size:.83em}
+#rcOpenWorkspace{margin-top:6px}
+@media(max-width:700px){.rc-grid,.rc-map-ops{grid-template-columns:1fr}.rc-workspace .studio-controls button,.rc-map-ops button{min-height:44px}}
