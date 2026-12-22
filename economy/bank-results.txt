@@ -1,0 +1,85 @@
+PASS loan unavailable before Quest 2
+PASS early credit cap is 75% of quest income rounded down
+PASS all credit tiers, boundaries, and maximum rates
+PASS reject invalid, fractional, negative, oversized loan inputs and terms
+PASS quote is read-only and discloses all principal, interest and due dates
+PASS loan proceeds exactly equal principal liability, no income or score increase
+PASS one active loan and no additional borrowing
+PASS weekly due dates and locked rate match quote for timely full repayment
+PASS terms 2, 4 and 6 weeks reconcile down to the cent
+PASS full early payoff before first due date has only elapsed-day interest
+PASS partial early payoff reduces next interest and shortens term
+PASS same-day borrowing and repayment cannot generate money or score
+PASS invalid or unaffordable prepayment is atomic
+PASS unpaid operating bill produces arrears, lower credit score and no negative wallet
+PASS income automatically clears genuine arrears once and restores five points
+PASS same-day net mission reward precedes operating bill
+PASS operating bills have priority over loan interest and principal; default is tracked
+PASS late interest is simple, continues on outstanding principal, never capitalizes
+PASS full cure pays interest before principal and closes debt
+PASS score capped at 300 and 850, restricted loans disabled
+PASS save/restore preserves accrued interest, maturity and score exactly
+PASS detective requires all 20 quests, cash ≥ $40,000, no loan or arrears
+PASS completed campaign cannot open new loans even if detective is unaffordable
+PASS duplication blocked for purchases, no purchases while in arrears
+PASS Stage 1 no-loan normal market paths reconcile exactly
+PASS standard no-loan path matches Stage 1 sample for 1,000 market seeds
+PASS Expert purchase-gap loan enables complete buy plan at normal market
+PASS bad strategy cannot buy unaffordable tools, forced rental remains available, no negative wallet
+PASS 1,000 Expert bonus-assisted and 1,000 rental routes are viable without borrowing
+PASS 29/29 focused banking tests, including 3,000 seeded campaign comparisons.
+DETERMINISTIC CAMPAIGN COMPARISON (normal prices unless scenario specifies shortage; no emergency income)
+┌─────────┬────────────────────────┬─────┬──────────┬─────────┬──────┬──────────┬───────┬─────────┬─────────────┬──────┬──────────────┬───────┐
+│ (index) │ name                   │ day │ cash     │ buffer  │ loan │ interest │ score │ minCash │ peakArrears │ late │ rentFallback │ hire  │
+├─────────┼────────────────────────┼─────┼──────────┼─────────┼──────┼──────────┼───────┼─────────┼─────────────┼──────┼──────────────┼───────┤
+│ 0       │ 'standard'             │ 70  │ 44755    │ 4755    │ 0    │ 0        │ 680   │ 350     │ 0           │ 0    │ 0            │ true  │
+│ 1       │ 'standardRental'       │ 70  │ 43700    │ 3700    │ 0    │ 0        │ 680   │ 850     │ 0           │ 0    │ 0            │ true  │
+│ 2       │ 'balanced'             │ 70  │ 47655    │ 7655    │ 0    │ 0        │ 680   │ 820     │ 0           │ 0    │ 0            │ true  │
+│ 3       │ 'standardLoan'         │ 70  │ 44680    │ 4680    │ 1000 │ 75       │ 728   │ 850     │ 0           │ 0    │ 0            │ true  │
+│ 4       │ 'standardEarly'        │ 70  │ 44742.14 │ 4742.14 │ 1000 │ 12.86    │ 680   │ 337.14  │ 0           │ 0    │ 0            │ true  │
+│ 5       │ 'expertRentalFallback' │ 70  │ 40031    │ 31      │ 0    │ 0        │ 680   │ 45      │ 0           │ 0    │ 1            │ true  │
+│ 6       │ 'expertFinance'        │ 70  │ 40193.5  │ 193.5   │ 500  │ 37.5     │ 728   │ 45      │ 0           │ 0    │ 0            │ true  │
+│ 7       │ 'expertBonus'          │ 70  │ 43131    │ 3131    │ 0    │ 0        │ 680   │ 515     │ 0           │ 0    │ 0            │ true  │
+│ 8       │ 'stressed'             │ 91  │ 39340.41 │ -659.59 │ 700  │ 53.59    │ 700   │ 0       │ 126.75      │ 1    │ 3            │ false │
+│ 9       │ 'stressedBonus'        │ 91  │ 42256.5  │ 2256.5  │ 500  │ 37.5     │ 752   │ 393.75  │ 0           │ 0    │ 3            │ true  │
+│ 10      │ 'expertReserve'        │ 70  │ 40018.14 │ 18.14   │ 500  │ 12.86    │ 680   │ 545     │ 0           │ 0    │ 1            │ true  │
+└─────────┴────────────────────────┴─────┴──────────┴─────────┴──────┴──────────┴───────┴─────────┴─────────────┴──────┴──────────────┴───────┘
+1,000 seeded market sequences per fixed strategy; modeled outcomes, not human win rates
+┌─────────┬────────────────────────┬──────┬──────┬──────────┬───────────────────┬─────────┬─────────┬────────┬────────────────┬──────────────┐
+│ (index) │ name                   │ runs │ hire │ borrowed │ missedInstallment │ p10     │ median  │ p90    │ medianInterest │ worstArrears │
+├─────────┼────────────────────────┼──────┼──────┼──────────┼───────────────────┼─────────┼─────────┼────────┼────────────────┼──────────────┤
+│ 0       │ 'standard'             │ 1000 │ 1000 │ 0        │ 0                 │ 4209    │ 4619    │ 5035   │ 0              │ 0            │
+│ 1       │ 'standardRental'       │ 1000 │ 1000 │ 0        │ 0                 │ 3154    │ 3564    │ 3980   │ 0              │ 0            │
+│ 2       │ 'expertRentalFallback' │ 1000 │ 349  │ 0        │ 0                 │ -772    │ -183    │ 383    │ 0              │ 0            │
+│ 3       │ 'expertFinance'        │ 1000 │ 485  │ 1000     │ 121               │ -609.5  │ -14.5   │ 582.5  │ 37.5           │ 128          │
+│ 4       │ 'expertBonus'          │ 1000 │ 1000 │ 0        │ 0                 │ 2370    │ 2936    │ 3520   │ 0              │ 0            │
+│ 5       │ 'expertReserve'        │ 1000 │ 372  │ 1000     │ 0                 │ -742.86 │ -164.86 │ 414.14 │ 12.86          │ 0            │
+└─────────┴────────────────────────┴──────┴──────┴──────────┴───────────────────┴─────────┴─────────┴────────┴────────────────┴──────────────┘
+Example $1,000 Fair credit quote after Quest 2 (game day 8)
+Term: 2 weeks; total interest: 45 total repayment: 1045
+┌─────────┬─────┬───────────┬──────────┬─────────┬─────────┐
+│ (index) │ day │ principal │ interest │ payment │ balance │
+├─────────┼─────┼───────────┼──────────┼─────────┼─────────┤
+│ 0       │ 15  │ 500       │ 30       │ 530     │ 500     │
+│ 1       │ 22  │ 500       │ 15       │ 515     │ 0       │
+└─────────┴─────┴───────────┴──────────┴─────────┴─────────┘
+Term: 4 weeks; total interest: 75 total repayment: 1075
+┌─────────┬─────┬───────────┬──────────┬─────────┬─────────┐
+│ (index) │ day │ principal │ interest │ payment │ balance │
+├─────────┼─────┼───────────┼──────────┼─────────┼─────────┤
+│ 0       │ 15  │ 250       │ 30       │ 280     │ 750     │
+│ 1       │ 22  │ 250       │ 22.5     │ 272.5   │ 500     │
+│ 2       │ 29  │ 250       │ 15       │ 265     │ 250     │
+│ 3       │ 36  │ 250       │ 7.5      │ 257.5   │ 0       │
+└─────────┴─────┴───────────┴──────────┴─────────┴─────────┘
+Term: 6 weeks; total interest: 105 total repayment: 1105
+┌─────────┬─────┬───────────┬──────────┬─────────┬─────────┐
+│ (index) │ day │ principal │ interest │ payment │ balance │
+├─────────┼─────┼───────────┼──────────┼─────────┼─────────┤
+│ 0       │ 15  │ 166.66    │ 30       │ 196.66  │ 833.34  │
+│ 1       │ 22  │ 166.66    │ 25       │ 191.66  │ 666.68  │
+│ 2       │ 29  │ 166.66    │ 20       │ 186.66  │ 500.02  │
+│ 3       │ 36  │ 166.66    │ 15       │ 181.66  │ 333.36  │
+│ 4       │ 43  │ 166.66    │ 10       │ 176.66  │ 166.7   │
+│ 5       │ 50  │ 166.7     │ 5        │ 171.7   │ 0       │
+└─────────┴─────┴───────────┴──────────┴─────────┴─────────┘
