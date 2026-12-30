@@ -1,0 +1,38 @@
+<section id="academy" class="screenview">
+ <h2>NULL//ACADEMY</h2>
+ <div class="pad acd studio">
+  <header class="acd-header">
+   <div><p class="ui-kicker">Programming academy</p><h3>Build your coding skills</h3><p>Study at your own pace, run real code on fictional data and practice techniques before using them on a mission.</p></div>
+   <div class="acd-progress"><strong id="acdProgressText">0 / 48 lessons checked</strong><progress id="acdProgress" value="0" max="48" aria-label="Academy exercise progress"></progress><small id="acdProgressNote">Progress is saved on this device, separately for each operator.</small></div>
+  </header>
+  <div class="acd-top ui-row">
+   <button id="acdPython" type="button" class="acd-track" aria-pressed="true"><span>PY</span> Python <small id="acdPyCount">0/24</small></button>
+   <button id="acdSql" type="button" class="acd-track" aria-pressed="false"><span>SQL</span> SQL <small id="acdSqlCount">0/24</small></button>
+   <button type="button" data-goto="game">Terminal</button><button type="button" data-goto="dictionary">Dictionary</button><button type="button" data-goto="studio">Code Studio</button>
+  </div>
+  <div id="acdRecommend" class="acd-recommend" hidden><span id="acdRecommendText"></span><button id="acdRecommendOpen" type="button">Study this skill</button></div>
+  <div class="acd-layout">
+   <nav class="acd-sidebar" aria-label="Academy curriculum">
+    <label for="acdSearch">Search lessons</label><input id="acdSearch" type="search" placeholder="e.g. loops, JOIN, CSV" autocomplete="off">
+    <label for="acdTier">Learning level</label><select id="acdTier"><option>Foundations</option><option>Working with data</option><option>Applied analysis</option><option value="all">All levels</option></select>
+    <p id="acdListStatus" class="dim" role="status"></p><div id="acdLessons" class="acd-lessons"></div>
+   </nav>
+   <article class="acd-main" aria-labelledby="acdLessonTitle">
+    <div class="acd-lessonhead"><span id="acdLessonMeta" class="ui-kicker"></span><h3 id="acdLessonTitle"></h3><p id="acdOverview"></p><div id="acdMissionLink" class="acd-mission"></div></div>
+    <section class="acd-block"><h4>Understand the concept</h4><ul id="acdPoints"></ul><h4>Syntax pattern</h4><pre id="acdSyntax" class="acd-code"></pre><p class="acd-mistake"><strong>Common mistake</strong> <span id="acdMistake"></span></p></section>
+    <section class="acd-block"><h4>Worked example</h4><pre id="acdExampleCode" class="acd-code"></pre><details><summary>Reference output</summary><pre id="acdExampleOutput"></pre></details><button id="acdLoadExample" type="button">Try this example</button></section>
+    <section class="acd-block"><h4>Practice challenge</h4><p id="acdTask"></p><div class="ui-row"><button id="acdLoadExercise" class="ui-action" type="button">Start exercise</button><button id="acdHint" type="button">Reveal hint</button><button id="acdReveal" type="button" aria-expanded="false">Show solution</button></div><p id="acdHintText" role="status" class="acd-hint" hidden></p><div id="acdSolutionBox" hidden><h4>One possible solution</h4><pre id="acdSolutionCode" class="acd-code"></pre><button id="acdLoadSolution" type="button">Load solution into editor</button></div></section>
+    <section id="acdPlayground" class="acd-block">
+     <div class="acd-playhead"><div><h4>Practice playground</h4><p id="acdMode" class="dim"></p></div><button id="acdReset" type="button">Reset editor</button></div>
+     <details><summary id="acdDataTitle">Training data</summary><pre id="acdData"></pre></details>
+     <label for="acdCode" id="acdCodeLabel">Code editor</label>
+     <div class="code-shell"><pre id="acdHighlight" aria-hidden="true"></pre><textarea id="acdCode" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="16000" aria-labelledby="acdCodeLabel"></textarea></div>
+     <div class="studio-controls"><button id="acdRun" type="button" class="ui-action">Run example</button><button id="acdStop" type="button" disabled>Stop</button><button id="acdIndent" type="button">Indent</button></div>
+     <p id="acdStatus" role="status" aria-live="polite">Ready</p><pre id="acdOutput" aria-label="Practice output" tabindex="0"></pre>
+     <p class="dim">Ctrl+Enter runs your code. The first live run downloads the existing Python or SQLite runtime. Lessons and reference output are readable offline. Every run starts with fresh practice data. Exercises check printed output or the final SQL result set, not mission completion. No cash or time is spent.</p>
+    </section>
+    <div class="acd-next ui-row"><button id="acdPrev" type="button">Previous lesson</button><button id="acdNext" type="button" class="ui-action">Next lesson</button><span id="acdChecked" class="dim" role="status"></span></div>
+   </article>
+  </div>
+ </div>
+</section>
