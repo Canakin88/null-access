@@ -11,6 +11,9 @@ function env({storage=new Storage(),backend=new Map(),initialUser=null,mobile=fa
  const els=new Map(),screenIds=new Set([...html.matchAll(/<section id="([^"]+)" class="screenview/g)].map(m=>m[1]));
  class Elem{
   constructor(id=''){this.id=id;this.children=[];this.handlers={};this.textContent='';this.innerHTML='';this.value='';this.hidden=false;this.disabled=false;this.style={};this.dataset={};this.className='';this.open=false;this.checked=false;this.classList={set:new Set(screenIds.has(id)?['screenview']:[]),contains(c){return this.set.has(c)},add(c){this.set.add(c)},remove(c){this.set.delete(c)},toggle(c,force){const yes=force??!this.set.has(c);yes?this.set.add(c):this.set.delete(c);return yes}}}
+  // Support terminal trimming without changing the legacy mock's toast behavior.
+  get firstElementChild(){return this.id==='terminal'?this.children[0]||null:null}
+  removeChild(x){const i=this.children.indexOf(x);if(i<0)throw Error('Not a child');return this.children.splice(i,1)[0]}
   append(...x){this.children.push(...x)}appendChild(x){this.append(x);return x}prepend(x){this.children.unshift(x)}replaceChildren(...x){this.children=x;this.textContent='';this.innerHTML=''}remove(){}setAttribute(){}querySelectorAll(){return []}querySelector(){return null}focus(){}reportValidity(){return true}addEventListener(n,f){(this.handlers[n]??=[]).push(f)}dispatch(n,e={}){for(const f of this.handlers[n]||[])f({preventDefault(){},target:this,...e})}showModal(){this.open=true}close(){this.open=false}getContext(){return null}click(){this.onclick?.({preventDefault(){},target:this});this.dispatch('click');} 
  }
  for(const hit of html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g))els.set(hit[1],new Elem(hit[1]));
