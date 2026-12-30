@@ -1,0 +1,402 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "dom": "simulated DOM, Map backed local storage, mocked Firebase; no browser layout, WASM or network"
+  },
+  "scenarios": [
+    {
+      "label": "baseline / Q17 / guest varied",
+      "n": 60,
+      "median_ms": 0.474,
+      "p95_ms": 0.948,
+      "total_ms": 39.456,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 4950922,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 36.93,
+        "ms:persist": 27.79,
+        "ms:uiRenderAll": 5.31,
+        "ms:renderCampaign": 1.87,
+        "ms:c7RelayRender": 1.37,
+        "ms:line": 0.81,
+        "ms:c8FilmSelect": 0.22,
+        "ms:fCapture": 0.08
+      }
+    },
+    {
+      "label": "baseline / Q17 / guest identical",
+      "n": 60,
+      "median_ms": 0.886,
+      "p95_ms": 1.596,
+      "total_ms": 58.434,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 5260980,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 54.35,
+        "ms:persist": 39.96,
+        "ms:uiRenderAll": 6.81,
+        "ms:renderCampaign": 3.28,
+        "ms:c7RelayRender": 1.36,
+        "ms:c8FilmSelect": 1.17,
+        "ms:line": 0.81,
+        "ms:fCapture": 0.08
+      }
+    },
+    {
+      "label": "baseline / Q17 / account varied",
+      "n": 40,
+      "median_ms": 2.701,
+      "p95_ms": 4.941,
+      "total_ms": 136.44,
+      "counts": {
+        "render": 80,
+        "renderCampaign": 40,
+        "fValidate": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 80,
+        "htmlChars": 0,
+        "textContent": 1280,
+        "attrs": 240,
+        "createElement": 80,
+        "storageWrites": 80,
+        "storageBytes": 7566764,
+        "scrollReads": 40,
+        "scrollWrites": 40
+      },
+      "renderedPanels": {
+        "html:": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 130.09,
+        "ms:persist": 121.44,
+        "ms:fValidate": 26.59,
+        "ms:uiRenderAll": 4.24,
+        "ms:renderCampaign": 1.24,
+        "ms:c7RelayRender": 1.16,
+        "ms:line": 0.55,
+        "ms:fCapture": 0.18,
+        "ms:c8FilmSelect": 0.15
+      }
+    },
+    {
+      "label": "baseline / Q17 / account identical",
+      "n": 40,
+      "median_ms": 2.79,
+      "p95_ms": 5.678,
+      "total_ms": 128.377,
+      "counts": {
+        "render": 80,
+        "renderCampaign": 40,
+        "fValidate": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 80,
+        "htmlChars": 0,
+        "textContent": 1280,
+        "attrs": 240,
+        "createElement": 80,
+        "storageWrites": 80,
+        "storageBytes": 8017280,
+        "scrollReads": 40,
+        "scrollWrites": 40
+      },
+      "renderedPanels": {
+        "html:": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 123.4,
+        "ms:persist": 114.83,
+        "ms:fValidate": 14.49,
+        "ms:uiRenderAll": 4.65,
+        "ms:c7RelayRender": 1.64,
+        "ms:renderCampaign": 0.89,
+        "ms:line": 0.43,
+        "ms:c8FilmSelect": 0.37,
+        "ms:fCapture": 0.08
+      }
+    },
+    {
+      "label": "candidate / Q17 / guest varied",
+      "n": 60,
+      "median_ms": 0.348,
+      "p95_ms": 1.299,
+      "total_ms": 28.158,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 2134701,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 24.82,
+        "ms:persist": 14.18,
+        "ms:uiRenderAll": 5.37,
+        "ms:renderCampaign": 1.63,
+        "ms:c7RelayRender": 1.26,
+        "ms:line": 0.9,
+        "ms:c8FilmSelect": 0.16,
+        "ms:fCapture": 0.07
+      }
+    },
+    {
+      "label": "candidate / Q17 / guest identical",
+      "n": 60,
+      "median_ms": 0.759,
+      "p95_ms": 3.473,
+      "total_ms": 71.145,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 66.36,
+        "ms:persist": 44.83,
+        "ms:uiRenderAll": 11.58,
+        "ms:renderCampaign": 2.29,
+        "ms:c7RelayRender": 1.43,
+        "ms:c8FilmSelect": 1.1,
+        "ms:line": 0.89,
+        "ms:fCapture": 0.24
+      }
+    },
+    {
+      "label": "candidate / Q17 / account varied",
+      "n": 40,
+      "median_ms": 0.742,
+      "p95_ms": 1.529,
+      "total_ms": 32.424,
+      "counts": {
+        "render": 80,
+        "renderCampaign": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 80,
+        "htmlChars": 0,
+        "textContent": 1280,
+        "attrs": 240,
+        "createElement": 80,
+        "storageWrites": 80,
+        "storageBytes": 3424442,
+        "scrollReads": 40,
+        "scrollWrites": 40
+      },
+      "renderedPanels": {
+        "html:": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 30.8,
+        "ms:persist": 25.13,
+        "ms:uiRenderAll": 3.36,
+        "ms:renderCampaign": 0.72,
+        "ms:line": 0.61,
+        "ms:c7RelayRender": 0.59,
+        "ms:c8FilmSelect": 0.14,
+        "ms:fCapture": 0.13
+      }
+    },
+    {
+      "label": "candidate / Q17 / account identical",
+      "n": 40,
+      "median_ms": 0.321,
+      "p95_ms": 1.07,
+      "total_ms": 16.083,
+      "counts": {
+        "render": 80,
+        "renderCampaign": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 80,
+        "htmlChars": 0,
+        "textContent": 1200,
+        "attrs": 240,
+        "createElement": 80,
+        "scrollReads": 40,
+        "scrollWrites": 40
+      },
+      "renderedPanels": {
+        "html:": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 14.62,
+        "ms:persist": 10.48,
+        "ms:uiRenderAll": 2.26,
+        "ms:c7RelayRender": 1.26,
+        "ms:renderCampaign": 0.48,
+        "ms:line": 0.21,
+        "ms:c8FilmSelect": 0.09,
+        "ms:fCapture": 0.04
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "variant": "baseline",
+      "initialBytes": 3285,
+      "afterQuests": [
+        {
+          "completed": 4,
+          "bytes": 14593,
+          "ledger": 12,
+          "history": 16,
+          "checkpoints": 2
+        },
+        {
+          "completed": 8,
+          "bytes": 31084,
+          "ledger": 24,
+          "history": 30,
+          "checkpoints": 3
+        },
+        {
+          "completed": 12,
+          "bytes": 53244,
+          "ledger": 37,
+          "history": 43,
+          "checkpoints": 4
+        },
+        {
+          "completed": 16,
+          "bytes": 81141,
+          "ledger": 54,
+          "history": 53,
+          "checkpoints": 5
+        },
+        {
+          "completed": 20,
+          "bytes": 86103,
+          "ledger": 73,
+          "history": 62,
+          "checkpoints": 5
+        }
+      ],
+      "finalBytes": 86103,
+      "financialHistory": 73,
+      "checkpointCount": 5,
+      "mockCloudBytes": 88647
+    },
+    {
+      "variant": "candidate",
+      "initialBytes": 2569,
+      "afterQuests": [
+        {
+          "completed": 4,
+          "bytes": 7553,
+          "ledger": 12,
+          "history": 4,
+          "checkpoints": 2
+        },
+        {
+          "completed": 8,
+          "bytes": 14424,
+          "ledger": 24,
+          "history": 8,
+          "checkpoints": 3
+        },
+        {
+          "completed": 12,
+          "bytes": 23711,
+          "ledger": 37,
+          "history": 12,
+          "checkpoints": 4
+        },
+        {
+          "completed": 16,
+          "bytes": 35580,
+          "ledger": 54,
+          "history": 16,
+          "checkpoints": 5
+        },
+        {
+          "completed": 20,
+          "bytes": 38122,
+          "ledger": 73,
+          "history": 20,
+          "checkpoints": 5
+        }
+      ],
+      "finalBytes": 38122,
+      "financialHistory": 73,
+      "checkpointCount": 5,
+      "mockCloudBytes": 36312
+    }
+  ],
+  "stress": [
+    {
+      "variant": "baseline",
+      "earlyCommands": 500,
+      "bytes": 169292,
+      "historyRows": 562,
+      "commands": 100,
+      "cloudLimit": 200000
+    },
+    {
+      "variant": "candidate",
+      "earlyCommands": 500,
+      "bytes": 41311,
+      "historyRows": 20,
+      "commands": 100,
+      "cloudLimit": 200000
+    }
+  ]
+}
