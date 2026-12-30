@@ -1,0 +1,11 @@
+<div id="c8LibraryPanel" class="c8-library" hidden>
+ <div class="c8-library-head"><div><h3>Mission Python files</h3><p class="dim">These are the same files used by the Terminal. Edit any script, run it on fictional records, or restore the original.</p></div><button id="c8LibraryBack" type="button">Back to practice</button></div>
+ <label for="c8ScriptSelect">Python file</label><select id="c8ScriptSelect"></select>
+ <p id="c8ScriptDesc"></p><p id="c8ScriptPath" class="dim"></p>
+ <div class="code-shell"><pre id="c8Highlight" aria-hidden="true"></pre><textarea id="c8Code" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="4000" aria-label="Mission Python source"></textarea></div>
+ <div class="studio-controls c8-library-actions"><button id="c8Run" type="button" class="ui-action">Run Python</button><button id="c8Terminal" type="button">Open in Terminal</button><button id="c8Save" type="button">Save file</button><button id="c8Data" type="button">View input data</button><button id="c8Reset" type="button">Restore original</button></div>
+ <p class="dim">Ctrl+Enter runs the edited source. Original files can run in teaching simulation offline; edited files require live Python. Successful reports are checked on independent training datasets, and mission prerequisites still apply.</p>
+ <pre id="c8DataOut" class="c8-data" hidden></pre>
+ <p id="c8RunStatus" role="status">Ready</p><pre id="c8Output" aria-live="polite"></pre>
+ <button id="c8Stop" type="button" disabled>Stop Python</button>
+</div>
