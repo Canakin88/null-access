@@ -1,7 +1,7 @@
 'use strict';
 // Run full 0.7D script in existing simulated DOM; speech is a controllable browser API fixture.
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),assert=require('node:assert/strict');
-const base=path.join(__dirname,'../../tests/regression.cjs'),build=path.join(__dirname,'../../NULL_ACCESS_Build_0_7E.html');
+const base=path.join(__dirname,'../../tests/regression.cjs'),build=path.resolve(process.argv[2]||path.join(__dirname,'../../NULL_ACCESS_Build_0_7E.html'));
 let src=fs.readFileSync(base,'utf8').split('const results=[];')[0]
  .replace("const file=process.argv[2]||","const file="+JSON.stringify(build)+"||")
  .replace("storage.getItem('nullaccess_v05_save')","storage.getItem('nullaccess_07_save')")
