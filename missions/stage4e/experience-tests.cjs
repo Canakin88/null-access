@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),assert=require('node:assert/strict'),cp=require('node:child_process'),os=require('node:os'),vm=require('node:vm');
-const root=path.join(__dirname,'../..'),build=path.join(root,'NULL_ACCESS_Build_0_7E.html'),base=path.join(root,'tests/regression.cjs');
+const root=path.join(__dirname,'../..'),build=path.resolve(process.argv[2]||path.join(root,'NULL_ACCESS_Build_0_7E.html')),base=path.join(root,'tests/regression.cjs');
 let src=fs.readFileSync(base,'utf8').split('const results=[];')[0]
  .replace("const file=process.argv[2]||","const file="+JSON.stringify(build)+"||")
  .replace("storage.getItem('nullaccess_v05_save')","storage.getItem('nullaccess_07_save')")
