@@ -1,0 +1,901 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "dom": "simulated DOM, no layout/paint, browser storage is in-memory Map; mocked Firebase; no WASM/network"
+  },
+  "scenarios": [
+    {
+      "label": "baseline / fresh / status",
+      "n": 60,
+      "median_ms": 1.993,
+      "p95_ms": 3.047,
+      "total_ms": 126.968,
+      "counts": {
+        "render": 60,
+        "renderCampaign": 60,
+        "fRenderFinance": 60,
+        "fRenderBank": 60,
+        "fRenderRecovery": 60,
+        "fForecast": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 1260,
+        "htmlChars": 415140,
+        "textContent": 4380,
+        "attrs": 1080,
+        "queries": 360,
+        "createElement": 180,
+        "replaceChildren": 60,
+        "storageWrites": 60,
+        "storageBytes": 262350,
+        "campaignWrites": 60,
+        "scrollReads": 120,
+        "scrollWrites": 120
+      },
+      "renderedPanels": {
+        "html:": 180,
+        "html:finSummary": 60,
+        "html:finMissionQuote": 60,
+        "html:finPerformance": 60,
+        "html:finLedger": 60,
+        "html:finLegacy": 60,
+        "html:finEvidence": 60,
+        "html:finStories": 60,
+        "html:finCheckpoint": 60,
+        "html:finRecoveryList": 60,
+        "html:finBankStats": 60,
+        "html:finLoanQuote": 60,
+        "html:finLoanActive": 60,
+        "html:finScoreHistory": 60,
+        "html:upgradeGrid": 60
+      },
+      "inclusiveMs": {
+        "ms:render": 124.54,
+        "ms:renderCampaign": 71.03,
+        "ms:fRenderFinance": 70.61,
+        "ms:uiRenderAll": 42.37,
+        "ms:uiRenderMission": 17.25,
+        "ms:fRenderRecovery": 14.63,
+        "ms:fRenderBank": 7.34,
+        "ms:uiRenderHome": 6.91,
+        "ms:fForecast": 3.77
+      }
+    },
+    {
+      "label": "baseline / fresh / pwd repeated",
+      "n": 60,
+      "median_ms": 2.831,
+      "p95_ms": 3.802,
+      "total_ms": 177.404,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 120,
+        "fRenderFinance": 120,
+        "fRenderBank": 120,
+        "fRenderRecovery": 120,
+        "fForecast": 120,
+        "uiRenderAll": 120,
+        "persist": 120,
+        "innerHTML": 2400,
+        "htmlChars": 830280,
+        "textContent": 8520,
+        "attrs": 2100,
+        "queries": 720,
+        "createElement": 240,
+        "replaceChildren": 120,
+        "storageWrites": 120,
+        "storageBytes": 819432,
+        "campaignWrites": 120,
+        "scrollReads": 120,
+        "scrollWrites": 120
+      },
+      "renderedPanels": {
+        "html:": 240,
+        "html:finSummary": 120,
+        "html:finMissionQuote": 120,
+        "html:finPerformance": 120,
+        "html:finLedger": 120,
+        "html:finLegacy": 120,
+        "html:finEvidence": 120,
+        "html:finStories": 120,
+        "html:finCheckpoint": 120,
+        "html:finRecoveryList": 120,
+        "html:finBankStats": 120,
+        "html:finLoanQuote": 120,
+        "html:finLoanActive": 120,
+        "html:finScoreHistory": 120,
+        "html:upgradeGrid": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 174.85,
+        "ms:renderCampaign": 100.37,
+        "ms:fRenderFinance": 99.97,
+        "ms:fFinish": 90.32,
+        "ms:uiRenderAll": 61.2,
+        "ms:uiRenderMission": 25.61,
+        "ms:fRenderRecovery": 20.5,
+        "ms:uiRenderHome": 8.17,
+        "ms:fRenderBank": 7.85
+      }
+    },
+    {
+      "label": "baseline / Q17 / status",
+      "n": 60,
+      "median_ms": 6.998,
+      "p95_ms": 10.019,
+      "total_ms": 427.779,
+      "counts": {
+        "render": 60,
+        "renderCampaign": 60,
+        "fRenderFinance": 60,
+        "fRenderBank": 60,
+        "fRenderRecovery": 60,
+        "fForecast": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 1500,
+        "htmlChars": 1081020,
+        "textContent": 4860,
+        "attrs": 1080,
+        "queries": 360,
+        "createElement": 420,
+        "replaceChildren": 60,
+        "storageWrites": 60,
+        "storageBytes": 4933640,
+        "campaignWrites": 60,
+        "scrollReads": 120,
+        "scrollWrites": 120
+      },
+      "renderedPanels": {
+        "html:": 420,
+        "html:finSummary": 60,
+        "html:finMissionQuote": 60,
+        "html:finPerformance": 60,
+        "html:finLedger": 60,
+        "html:finLegacy": 60,
+        "html:finEvidence": 60,
+        "html:finStories": 60,
+        "html:finCheckpoint": 60,
+        "html:finRecoveryList": 60,
+        "html:finBankStats": 60,
+        "html:finLoanQuote": 60,
+        "html:finLoanActive": 60,
+        "html:finScoreHistory": 60,
+        "html:upgradeGrid": 60
+      },
+      "inclusiveMs": {
+        "ms:render": 423.55,
+        "ms:renderCampaign": 346.73,
+        "ms:fRenderFinance": 346.2,
+        "ms:fRenderBank": 48.57,
+        "ms:uiRenderAll": 39.38,
+        "ms:persist": 31.53,
+        "ms:fRenderRecovery": 17.32,
+        "ms:uiRenderMission": 16.25,
+        "ms:fForecast": 7.67
+      }
+    },
+    {
+      "label": "baseline / Q17 / pwd repeated",
+      "n": 60,
+      "median_ms": 9.675,
+      "p95_ms": 13.779,
+      "total_ms": 610.337,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 120,
+        "fRenderFinance": 120,
+        "fRenderBank": 120,
+        "fRenderRecovery": 120,
+        "fForecast": 120,
+        "uiRenderAll": 120,
+        "persist": 120,
+        "innerHTML": 2880,
+        "htmlChars": 2162040,
+        "textContent": 9480,
+        "attrs": 2100,
+        "queries": 720,
+        "createElement": 720,
+        "replaceChildren": 120,
+        "storageWrites": 120,
+        "storageBytes": 10054062,
+        "campaignWrites": 120,
+        "scrollReads": 120,
+        "scrollWrites": 120
+      },
+      "renderedPanels": {
+        "html:": 720,
+        "html:finSummary": 120,
+        "html:finMissionQuote": 120,
+        "html:finPerformance": 120,
+        "html:finLedger": 120,
+        "html:finLegacy": 120,
+        "html:finEvidence": 120,
+        "html:finStories": 120,
+        "html:finCheckpoint": 120,
+        "html:finRecoveryList": 120,
+        "html:finBankStats": 120,
+        "html:finLoanQuote": 120,
+        "html:finLoanActive": 120,
+        "html:finScoreHistory": 120,
+        "html:upgradeGrid": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 607.1,
+        "ms:renderCampaign": 473.88,
+        "ms:fRenderFinance": 473.07,
+        "ms:fFinish": 307.9,
+        "ms:uiRenderAll": 68.42,
+        "ms:fRenderBank": 64.52,
+        "ms:persist": 54.43,
+        "ms:uiRenderMission": 28.07,
+        "ms:fRenderRecovery": 20.2
+      }
+    },
+    {
+      "label": "baseline / Python library / 40 edits",
+      "n": 40,
+      "median_ms": 0.091,
+      "p95_ms": 0.251,
+      "total_ms": 5.039,
+      "counts": {
+        "studioSave": 40,
+        "studioHighlight": 80,
+        "c8Highlight": 40,
+        "innerHTML": 2360,
+        "htmlChars": 0,
+        "textContent": 4640,
+        "createElement": 2200,
+        "replaceChildren": 80,
+        "storageWrites": 40,
+        "storageBytes": 36180,
+        "scrollWrites": 80
+      },
+      "renderedPanels": {
+        "html:": 2280,
+        "html:c8Highlight": 40,
+        "html:stHighlight": 40
+      },
+      "inclusiveMs": {
+        "ms:studioHighlight": 4.56,
+        "ms:c8Highlight": 2.84,
+        "ms:studioSave": 1.94
+      }
+    },
+    {
+      "label": "baseline / autocomplete / 80 inputs",
+      "n": 80,
+      "median_ms": 0.011,
+      "p95_ms": 0.059,
+      "total_ms": 1.386,
+      "counts": {
+        "innerHTML": 294,
+        "htmlChars": 0,
+        "textContent": 508,
+        "attrs": 374,
+        "createElement": 214,
+        "replaceChildren": 80,
+        "c8CompleteOptions": 80,
+        "c8RenderComplete": 80
+      },
+      "renderedPanels": {
+        "html:": 214,
+        "html:c8Suggestions": 80
+      },
+      "inclusiveMs": {
+        "ms:c8RenderComplete": 0.61,
+        "ms:c8CompleteOptions": 0.6,
+        "ms:c8PathChoices": 0.18
+      }
+    },
+    {
+      "label": "baseline / Q17 / account status",
+      "n": 40,
+      "median_ms": 6.223,
+      "p95_ms": 9.198,
+      "total_ms": 262.216,
+      "counts": {
+        "render": 40,
+        "renderCampaign": 40,
+        "fRenderFinance": 40,
+        "fRenderBank": 40,
+        "fRenderRecovery": 40,
+        "fForecast": 40,
+        "fValidate": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 1000,
+        "htmlChars": 720800,
+        "textContent": 3280,
+        "attrs": 720,
+        "queries": 240,
+        "createElement": 280,
+        "replaceChildren": 40,
+        "storageWrites": 80,
+        "storageBytes": 7550200,
+        "scrollReads": 80,
+        "scrollWrites": 80
+      },
+      "renderedPanels": {
+        "html:": 280,
+        "html:finSummary": 40,
+        "html:finMissionQuote": 40,
+        "html:finPerformance": 40,
+        "html:finLedger": 40,
+        "html:finLegacy": 40,
+        "html:finEvidence": 40,
+        "html:finStories": 40,
+        "html:finCheckpoint": 40,
+        "html:finRecoveryList": 40,
+        "html:finBankStats": 40,
+        "html:finLoanQuote": 40,
+        "html:finLoanActive": 40,
+        "html:finScoreHistory": 40,
+        "html:upgradeGrid": 40
+      },
+      "inclusiveMs": {
+        "ms:render": 260.58,
+        "ms:renderCampaign": 157.98,
+        "ms:fRenderFinance": 157.75,
+        "ms:persist": 75.23,
+        "ms:uiRenderAll": 23.4,
+        "ms:fRenderBank": 19.73,
+        "ms:fValidate": 13.64,
+        "ms:uiRenderMission": 10.32,
+        "ms:fRenderRecovery": 7.21
+      }
+    },
+    {
+      "label": "baseline / Q17 / account pwd",
+      "n": 40,
+      "median_ms": 16.131,
+      "p95_ms": 25.823,
+      "total_ms": 741.22,
+      "counts": {
+        "render": 80,
+        "renderCampaign": 80,
+        "fRenderFinance": 80,
+        "fRenderBank": 80,
+        "fRenderRecovery": 80,
+        "fForecast": 80,
+        "fValidate": 80,
+        "uiRenderAll": 80,
+        "persist": 80,
+        "innerHTML": 1920,
+        "htmlChars": 1441600,
+        "textContent": 6320,
+        "attrs": 1400,
+        "queries": 480,
+        "createElement": 480,
+        "replaceChildren": 80,
+        "storageWrites": 80,
+        "storageBytes": 7694974,
+        "scrollReads": 80,
+        "scrollWrites": 80
+      },
+      "renderedPanels": {
+        "html:": 480,
+        "html:finSummary": 80,
+        "html:finMissionQuote": 80,
+        "html:finPerformance": 80,
+        "html:finLedger": 80,
+        "html:finLegacy": 80,
+        "html:finEvidence": 80,
+        "html:finStories": 80,
+        "html:finCheckpoint": 80,
+        "html:finRecoveryList": 80,
+        "html:finBankStats": 80,
+        "html:finLoanQuote": 80,
+        "html:finLoanActive": 80,
+        "html:finScoreHistory": 80,
+        "html:upgradeGrid": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 737.53,
+        "ms:renderCampaign": 450.38,
+        "ms:fRenderFinance": 449.47,
+        "ms:fFinish": 368.4,
+        "ms:persist": 206.78,
+        "ms:uiRenderAll": 69.06,
+        "ms:fRenderBank": 52.17,
+        "ms:fValidate": 41.44,
+        "ms:uiRenderMission": 31.84
+      }
+    },
+    {
+      "label": "candidate / fresh / status",
+      "n": 60,
+      "median_ms": 0.106,
+      "p95_ms": 0.394,
+      "total_ms": 11.117,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 262350,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 9.95,
+        "ms:uiRenderAll": 4.06,
+        "ms:persist": 2.95,
+        "ms:c7RelayRender": 0.99,
+        "ms:renderCampaign": 0.79,
+        "ms:line": 0.29,
+        "ms:fCapture": 0.14,
+        "ms:c8FilmSelect": 0.09
+      }
+    },
+    {
+      "label": "candidate / fresh / pwd repeated",
+      "n": 60,
+      "median_ms": 0.114,
+      "p95_ms": 0.454,
+      "total_ms": 10.902,
+      "counts": {
+        "render": 180,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 409716,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 9.86,
+        "ms:uiRenderAll": 3.27,
+        "ms:persist": 2.72,
+        "ms:c7RelayRender": 1.07,
+        "ms:renderCampaign": 0.61,
+        "ms:line": 0.29,
+        "ms:fFinish": 0.14,
+        "ms:c8FilmSelect": 0.08,
+        "ms:fCapture": 0.05
+      }
+    },
+    {
+      "label": "candidate / Q17 / status",
+      "n": 60,
+      "median_ms": 0.775,
+      "p95_ms": 1.458,
+      "total_ms": 54.728,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 4933640,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 51.34,
+        "ms:persist": 37.06,
+        "ms:uiRenderAll": 7.87,
+        "ms:renderCampaign": 1.87,
+        "ms:c7RelayRender": 1.66,
+        "ms:line": 0.86,
+        "ms:c8FilmSelect": 0.47,
+        "ms:fCapture": 0.11
+      }
+    },
+    {
+      "label": "candidate / Q17 / pwd repeated",
+      "n": 60,
+      "median_ms": 0.711,
+      "p95_ms": 1.884,
+      "total_ms": 53.337,
+      "counts": {
+        "render": 180,
+        "renderCampaign": 60,
+        "uiRenderAll": 60,
+        "persist": 60,
+        "innerHTML": 120,
+        "htmlChars": 0,
+        "textContent": 1860,
+        "attrs": 360,
+        "createElement": 120,
+        "storageWrites": 60,
+        "storageBytes": 5027031,
+        "campaignWrites": 60,
+        "scrollReads": 60,
+        "scrollWrites": 60
+      },
+      "renderedPanels": {
+        "html:": 120
+      },
+      "inclusiveMs": {
+        "ms:render": 50.2,
+        "ms:persist": 36.64,
+        "ms:uiRenderAll": 5.79,
+        "ms:renderCampaign": 1.84,
+        "ms:c7RelayRender": 1.3,
+        "ms:line": 0.8,
+        "ms:c8FilmSelect": 0.56,
+        "ms:fFinish": 0.42,
+        "ms:fCapture": 0.16
+      }
+    },
+    {
+      "label": "candidate / Python library / 40 edits",
+      "n": 40,
+      "median_ms": 0.096,
+      "p95_ms": 0.261,
+      "total_ms": 5.179,
+      "counts": {
+        "studioSave": 40,
+        "studioHighlight": 80,
+        "c8Highlight": 40,
+        "innerHTML": 1440,
+        "htmlChars": 0,
+        "textContent": 2880,
+        "createElement": 1360,
+        "replaceChildren": 40,
+        "storageWrites": 40,
+        "storageBytes": 36180,
+        "scrollWrites": 80
+      },
+      "renderedPanels": {
+        "html:": 1400,
+        "html:c8Highlight": 40
+      },
+      "inclusiveMs": {
+        "ms:studioHighlight": 4.68,
+        "ms:c8Highlight": 4.68,
+        "ms:studioSave": 0.21
+      }
+    },
+    {
+      "label": "candidate / autocomplete / 80 inputs",
+      "n": 80,
+      "median_ms": 0.011,
+      "p95_ms": 0.04,
+      "total_ms": 1.375,
+      "counts": {
+        "innerHTML": 294,
+        "htmlChars": 0,
+        "textContent": 508,
+        "attrs": 374,
+        "createElement": 214,
+        "replaceChildren": 80,
+        "c8CompleteOptions": 80,
+        "c8RenderComplete": 80
+      },
+      "renderedPanels": {
+        "html:": 214,
+        "html:c8Suggestions": 80
+      },
+      "inclusiveMs": {
+        "ms:c8CompleteOptions": 0.64,
+        "ms:c8RenderComplete": 0.56,
+        "ms:c8PathChoices": 0.2
+      }
+    },
+    {
+      "label": "candidate / Q17 / account status",
+      "n": 40,
+      "median_ms": 1.686,
+      "p95_ms": 2.059,
+      "total_ms": 71.376,
+      "counts": {
+        "render": 80,
+        "renderCampaign": 40,
+        "fValidate": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 80,
+        "htmlChars": 0,
+        "textContent": 1280,
+        "attrs": 240,
+        "createElement": 80,
+        "storageWrites": 80,
+        "storageBytes": 7550040,
+        "scrollReads": 40,
+        "scrollWrites": 40
+      },
+      "renderedPanels": {
+        "html:": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 70.35,
+        "ms:persist": 66.15,
+        "ms:fValidate": 12.89,
+        "ms:uiRenderAll": 2.39,
+        "ms:renderCampaign": 0.66,
+        "ms:c7RelayRender": 0.55,
+        "ms:line": 0.27,
+        "ms:c8FilmSelect": 0.1,
+        "ms:fCapture": 0.06
+      }
+    },
+    {
+      "label": "candidate / Q17 / account pwd",
+      "n": 40,
+      "median_ms": 2.078,
+      "p95_ms": 3.465,
+      "total_ms": 91.627,
+      "counts": {
+        "render": 120,
+        "renderCampaign": 40,
+        "fValidate": 40,
+        "uiRenderAll": 40,
+        "persist": 40,
+        "innerHTML": 80,
+        "htmlChars": 0,
+        "textContent": 1280,
+        "attrs": 240,
+        "createElement": 80,
+        "storageWrites": 80,
+        "storageBytes": 7694814,
+        "scrollReads": 40,
+        "scrollWrites": 40
+      },
+      "renderedPanels": {
+        "html:": 80
+      },
+      "inclusiveMs": {
+        "ms:render": 89.71,
+        "ms:persist": 83.62,
+        "ms:fValidate": 13.88,
+        "ms:uiRenderAll": 3.43,
+        "ms:c7RelayRender": 1.01,
+        "ms:renderCampaign": 0.78,
+        "ms:line": 0.4,
+        "ms:c8FilmSelect": 0.24,
+        "ms:fFinish": 0.16
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "variant": "baseline",
+      "initialBytes": 3285,
+      "afterQuests": [
+        {
+          "completed": 4,
+          "bytes": 14593,
+          "ledger": 12,
+          "history": 16,
+          "checkpoints": 2
+        },
+        {
+          "completed": 8,
+          "bytes": 31084,
+          "ledger": 24,
+          "history": 30,
+          "checkpoints": 3
+        },
+        {
+          "completed": 12,
+          "bytes": 53244,
+          "ledger": 37,
+          "history": 43,
+          "checkpoints": 4
+        },
+        {
+          "completed": 16,
+          "bytes": 81141,
+          "ledger": 54,
+          "history": 53,
+          "checkpoints": 5
+        }
+      ],
+      "full": {
+        "completed": 20,
+        "bytes": 86103,
+        "ledger": 73,
+        "history": 62,
+        "checkpoints": 5
+      }
+    },
+    {
+      "variant": "candidate",
+      "initialBytes": 3285,
+      "afterQuests": [
+        {
+          "completed": 4,
+          "bytes": 14593,
+          "ledger": 12,
+          "history": 16,
+          "checkpoints": 2
+        },
+        {
+          "completed": 8,
+          "bytes": 31084,
+          "ledger": 24,
+          "history": 30,
+          "checkpoints": 3
+        },
+        {
+          "completed": 12,
+          "bytes": 53244,
+          "ledger": 37,
+          "history": 43,
+          "checkpoints": 4
+        },
+        {
+          "completed": 16,
+          "bytes": 81141,
+          "ledger": 54,
+          "history": 53,
+          "checkpoints": 5
+        }
+      ],
+      "full": {
+        "completed": 20,
+        "bytes": 86103,
+        "ledger": 73,
+        "history": 62,
+        "checkpoints": 5
+      }
+    }
+  ],
+  "baselineSaveBreakdown": {
+    "total": 86103,
+    "campaignFields": {
+      "cash": 5,
+      "day": 2,
+      "seen": 13,
+      "won": 5,
+      "ledger": 2,
+      "rep": 5,
+      "level": 2,
+      "completed": 52,
+      "bonuses": 2,
+      "contractsPaid": 2,
+      "upgrades": 2,
+      "states": 15212,
+      "history": 2714,
+      "commands": 1217,
+      "currentView": 9,
+      "finance": 24244,
+      "finSnapshots": 41928,
+      "finQuote": 4
+    },
+    "studio": 408,
+    "financeCheckpoints": 15962,
+    "financeLive": 8220
+  },
+  "baselineSaveGrowth": [
+    {
+      "commands": 0,
+      "bytes": 86103,
+      "history": 62,
+      "commandRing": 42
+    },
+    {
+      "commands": 100,
+      "bytes": 88984,
+      "history": 162,
+      "commandRing": 100,
+      "terminalNodes": 518
+    },
+    {
+      "commands": 250,
+      "bytes": 93784,
+      "history": 312,
+      "commandRing": 100,
+      "terminalNodes": 818
+    },
+    {
+      "commands": 500,
+      "bytes": 101784,
+      "history": 562,
+      "commandRing": 100,
+      "terminalNodes": 1318
+    }
+  ],
+  "baselineEarlyCommandGrowth": {
+    "completed": 20,
+    "bytes": 169307,
+    "ledger": 73,
+    "history": 562,
+    "checkpoints": 5
+  },
+  "candidateSaveBreakdown": {
+    "total": 86103,
+    "campaignFields": {
+      "cash": 5,
+      "day": 2,
+      "seen": 13,
+      "won": 5,
+      "ledger": 2,
+      "rep": 5,
+      "level": 2,
+      "completed": 52,
+      "bonuses": 2,
+      "contractsPaid": 2,
+      "upgrades": 2,
+      "states": 15212,
+      "history": 2714,
+      "commands": 1217,
+      "currentView": 9,
+      "finance": 24244,
+      "finSnapshots": 41928,
+      "finQuote": 4
+    },
+    "studio": 408,
+    "financeCheckpoints": 15962,
+    "financeLive": 8220
+  },
+  "candidateSaveGrowth": [
+    {
+      "commands": 0,
+      "bytes": 86103,
+      "history": 62,
+      "commandRing": 42
+    },
+    {
+      "commands": 100,
+      "bytes": 88984,
+      "history": 162,
+      "commandRing": 100,
+      "terminalNodes": 400
+    },
+    {
+      "commands": 250,
+      "bytes": 93784,
+      "history": 312,
+      "commandRing": 100,
+      "terminalNodes": 400
+    },
+    {
+      "commands": 500,
+      "bytes": 101784,
+      "history": 562,
+      "commandRing": 100,
+      "terminalNodes": 400
+    }
+  ],
+  "candidateEarlyCommandGrowth": {
+    "completed": 20,
+    "bytes": 169307,
+    "ledger": 73,
+    "history": 562,
+    "checkpoints": 5
+  },
+  "formatter": {
+    "n": 20000,
+    "original": {
+      "ms": 566.01,
+      "chars": 252885
+    },
+    "cached": {
+      "ms": 14.75,
+      "chars": 252885
+    }
+  }
+}
