@@ -1,0 +1,291 @@
+NULL//ACCESS 0.7I — combined QA evidence
+
+=== experience ===
+PASS context-aware completion covers commands, paths, Python and SQL without suggesting evidence
+PASS touch/keyboard completion inserts only text, preserves following arguments and Escape restores normal Tab
+PASS all 8 files use shared editable source in studio, terminal cat and guest reload
+PASS edited terminal script executes actual source and verifies independent datasets before credit
+PASS incorrect edits never settle; edited offline blocked; copyright-free original fallback remains playable
+PASS SQL and case prerequisites still gate completion, bonus remains revisitable
+PASS editing and account changes terminate in-flight code and reject stale results
+PASS script edits included in private checkpoint, bounded and isolated from other players
+PASS mobile-mode library opens and returns to terminal with command ready
+PASS six embedded films, chapter flow, reduced-motion still, manual playback and cleanup
+PASS all 8 original sources executed with native Python across 24 independent datasets; hardcoded primary reports rejected
+PASS actual worker protocol executes fresh datasets and reports runtime errors through native adapter
+PASS all six 8-second H.264 clips match the embedded bytes and decode fully
+13 Stage 4E tests passed.
+
+=== campaign ===
+PASS fresh economy: starting funds, Standard, market quote, bank locked
+PASS difficulty can be chosen only before financial activity
+PASS hints, failed attempts, forecasts and navigation spend no time or funds
+PASS Quest 1 gross 800 minus 100 fee, four virtual days, fixed difficulty
+PASS Quest 2 weekly bill paid once, score 608, bank unlock limit
+PASS fixed-term loan quote and one-loan cap
+PASS three-day early payoff at $12.86 interest, no same-day recycling
+PASS Quest 4 can rent Forensics, charges once at settlement, same-day bill, chapter checkpoint
+PASS revisiting completed quest bonus gives one payment and no extra time
+PASS reload preserves market seed, financial ledger, cash and checkpoint
+PASS 20-quest all-rental settlement: $43,700 before hire, $3,700 after, no duplicate fee (coding proofs fixture)
+PASS one-time recovery proof, wrong answer free, three unpaid closes bankruptcy, actions freeze
+PASS confirmed checkpoint rewinds all money, recovery claims, flags and time
+PASS legacy guest copied to new save slot, code preserved, no retroactive fees
+PASS migrated campaign advances with new fees while legacy record stays unchanged
+PASS completed campaign shortfall: limited final proof contracts unlock detective only after funding
+Existing 0.7 save retained: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at loadSave (game-core.js:1185:39)
+    at game-core.js:1191:10
+    at game-core.js:2535:479
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at env (tests/regression.cjs:36:5)
+    at fresh (economy/live/integration-tests.cjs:19:28)
+    at main (economy/live/integration-tests.cjs:66:19)
+    at Object.<anonymous> (economy/live/integration-tests.cjs:113:1)
+PASS unreadable new guest save is retained rather than overwritten
+PASS actual missed installment and one-time restructure retain principal and rate
+PASS mock verified legacy cloud checkpoint copied into campaign07; original path unmodified
+PASS recovery requires two real result reports; literal answer and locked contract blocked
+PASS editing recovery draft invalidates verification
+PASS confirmed settlement only once; original Python/SQL drafts untouched
+PASS late worker callback after closing cannot authorize a reward
+PASS financial checkpoint changes expire existing validation
+PASS runtime stop and error are free and cannot authorize settlement
+PASS account switch cancels in-flight recovery and discards temporary draft
+PASS map navigation respects locks and progress; hints avoid evidence answers
+PASS mobile-mode recovery opens and returns to finance
+PASS original Quest 13 requires two SQL results and separate terminal submission
+PASS original Quest 17 requires two SQL results and separate terminal submission
+PASS actual 0.7B guest save resumes in 0.7C with same finance timeline and code
+31 Stage 4E campaign scenarios passed (original script offline fallback) (simulated DOM and Worker transport).
+
+=== prior ===
+PASS four opening illustrations, difficulty selection, previous/next, original chapter queue, no economic cost
+PASS Assisted has guided input; mode locks after financial activity and guidance remains adjustable
+PASS Quest 2 read prerequisite, meaningful failed-log filter, one-row rejection, and correct submission
+PASS older Quest 2 username-search route still works
+PASS mobile compact next objective and accessible expand control persist
+PASS narration advances on speech end; pause/skip invalidate callbacks and stop voice
+PASS unsupported speech falls back to timed visual captions
+PASS Relay speaks only on user activation or meaningful objective changes; mute works
+PASS Expert recovery rejects two results and settles only after three pass
+PASS Expert SQL and Python require three typed/printed results
+PASS Expert live campaign UI dispatches the 3-dataset Python worker and only accepts a complete report
+PASS self-contained original art atlas and assistant controls bundled
+12 Stage 4D experience scenarios passed.
+
+=== account ===
+PASS guest quest, balance, calendar and original save key
+PASS email registration blocks private profile/cloud before verification
+PASS lowercase alias reservation and private profile
+PASS guest migration copies campaign, code and desktop without overwriting guest
+PASS account quest progression and manual cloud revision
+PASS debounced automatic cloud save
+PASS persisted authentication automatically restores account after refresh
+PASS second device resumes cloud checkpoint and avatar (mobile-mode fixture)
+PASS stale device cannot silently overwrite newer cloud revision
+PASS explicit cloud conflict resolution
+PASS offline failure keeps account checkpoint and sign-out restores independent guest
+PASS unsynced account checkpoint resumes after sign-out/sign-in
+PASS Google auth flow, duplicate alias rejection and fresh second-account isolation
+PASS corrupt save normalization and HTML escaping
+PASS guest gameplay remains available when browser storage fails
+PASS original quest definitions, runtime worker, and story unchanged
+16 focused regression scenarios passed (simulated DOM and Firebase).
+
+=== bank ===
+PASS loan unavailable before Quest 2
+PASS early credit cap is 75% of quest income rounded down
+PASS all credit tiers, boundaries, and maximum rates
+PASS reject invalid, fractional, negative, oversized loan inputs and terms
+PASS quote is read-only and discloses all principal, interest and due dates
+PASS loan proceeds exactly equal principal liability, no income or score increase
+PASS one active loan and no additional borrowing
+PASS weekly due dates and locked rate match quote for timely full repayment
+PASS terms 2, 4 and 6 weeks reconcile down to the cent
+PASS full early payoff before first due date has only elapsed-day interest
+PASS partial early payoff reduces next interest and shortens term
+PASS same-day borrowing and repayment cannot generate money or score
+PASS invalid or unaffordable prepayment is atomic
+PASS unpaid operating bill produces arrears, lower credit score and no negative wallet
+PASS income automatically clears genuine arrears once and restores five points
+PASS same-day net mission reward precedes operating bill
+PASS operating bills have priority over loan interest and principal; default is tracked
+PASS late interest is simple, continues on outstanding principal, never capitalizes
+PASS full cure pays interest before principal and closes debt
+PASS score capped at 300 and 850, restricted loans disabled
+PASS save/restore preserves accrued interest, maturity and score exactly
+PASS detective requires all 20 quests, cash ≥ $40,000, no loan or arrears
+PASS completed campaign cannot open new loans even if detective is unaffordable
+PASS duplication blocked for purchases, no purchases while in arrears
+PASS Stage 1 no-loan normal market paths reconcile exactly
+PASS standard no-loan path matches Stage 1 sample for 1,000 market seeds
+PASS Expert purchase-gap loan enables complete buy plan at normal market
+PASS bad strategy cannot buy unaffordable tools, forced rental remains available, no negative wallet
+PASS 1,000 Expert bonus-assisted and 1,000 rental routes are viable without borrowing
+PASS 29/29 focused banking tests, including 3,000 seeded campaign comparisons.
+
+=== distress ===
+PASS starting state, score, calendar and checkpoint match Stage 2
+PASS paid first week; one unpaid weekly close enters distress
+PASS second weekly close critical; precisely third bankrupt
+PASS midweek loan arrears warn immediately but count only at weekly close
+PASS complete cure between boundaries resets count; next unpaid close starts at one
+PASS partial payment never resets consecutive-week streak
+PASS same-day full cure and new unpaid weekly bill start a fresh episode
+PASS failed actions and previews never advance time or mutate state
+PASS emergency settlement deducts fee first, then pays overdue operating cost
+PASS emergency contracts locked when solvent, or before unlock, and single use
+PASS successful core quest can clear arrears without purchasing equipment
+PASS reward on third weekly closing day can prevent bankruptcy
+PASS bankruptcy before a quest settlement interrupts mission, no reward
+PASS bankruptcy blocks every financial and campaign action
+PASS restart requires explicit confirmation; bankrupt save persists on reload
+PASS solvent chapter checkpoint includes original debt, cash, score and seed
+PASS checkpoint captures only a solvent chapter boundary; no duplicate checkpoints
+PASS restore earlier checkpoint discards later snapshots and rewards
+PASS restructuring only for overdue principal and only once
+PASS restructure reschedules principal, retains interest, operating arrears, rate and cash
+PASS restructuring plus recovery income can cure obligations then resume repayment
+PASS restructure does not reset streak when operating or interest arrears remain
+PASS restructuring can cure principal-only arrears without fake income or cure points
+PASS permanent use of restructuring survives save/reload; restored checkpoint rewinds it only with entire timeline
+PASS final contracts unavailable during campaign and when detective already affordable
+PASS endgame funding shortfall can be cured by one bounded recovery contract
+PASS all final contracts are finite, fees and additional weekly bills charged
+PASS final contracts cannot be farmed when paying outstanding debt would suffice
+PASS invalid saved version and duplicate recovery ids rejected
+PASS save/reload does not repeat weekly bills, roll market or double rewards
+PASS normal paths preserve all Stage 2 economy balances and scores
+PASS 1,000 seeded Standard paths preserve Stage 2 and never use recovery
+PASS 1,000 seeded Expert finance paths unchanged except explicitly chosen recovery
+PASS unsafe chapter boundary is not checkpointed and older safe checkpoint remains available
+PASS checkpoint preserves completed recovery contract usage; rewind cannot duplicate its income
+PASS checkpoint corruption rejected rather than silently restoring mismatched history
+PASS 36/36 focused Stage 3 tests, including 2,000 seeded comparisons.
+
+=== runtime ===
+PASS E1 real native python solution passes both datasets
+PASS E1 literal visible answer cannot pass held-out dataset
+PASS E2 real native sql solution passes both datasets
+PASS E2 literal visible answer cannot pass held-out dataset
+PASS E3 real native python solution passes both datasets
+PASS E3 literal visible answer cannot pass held-out dataset
+PASS P1 real native python solution passes both datasets
+PASS P1 literal visible answer cannot pass held-out dataset
+PASS P2 real native sql solution passes both datasets
+PASS P2 literal visible answer cannot pass held-out dataset
+PASS P3 real native python solution passes both datasets
+PASS P3 literal visible answer cannot pass held-out dataset
+PASS SQL multi-row output rejected
+PASS multiple/mutating SQL statements rejected
+PASS Python must return scalar, not print an answer
+PASS Python syntax error surfaced
+PASS Core Mission 13 SQL proof passes two independent datasets
+PASS Core Mission 13 literal answer rejected
+PASS Core Mission 17 SQL proof passes two independent datasets
+PASS Core Mission 17 literal answer rejected
+20 native interpreter / worker protocol scenarios passed.
+
+=== challenge ===
+PASS Expert E1 executes all 3 independent datasets using native python
+PASS Expert E2 executes all 3 independent datasets using native sql
+PASS Expert E3 executes all 3 independent datasets using native python
+PASS Expert P1 executes all 3 independent datasets using native python
+PASS Expert P2 executes all 3 independent datasets using native sql
+PASS Expert P3 executes all 3 independent datasets using native python
+PASS Expert core SQL 13 returns 3 correct typed scalars
+PASS Expert core SQL 17 returns 3 correct typed scalars
+PASS Expert core Python 14 executes original print-based exercise across 3 fresh datasets
+PASS Expert core Python 18 executes original print-based exercise across 3 fresh datasets
+PASS Expert core Python 19 executes original print-based exercise across 3 fresh datasets
+PASS hard-coded first dataset answer rejected in expert Python
+PASS unsupported dataset count rejected
+13 Stage 4D native interpreter and worker-protocol scenarios passed.
+
+=== stage2-compat ===
+PASS difficulty, quote, forecast, bank and dashboard match baseline after in-place mode changes
+PASS mission flags, hints, rewards and all view outputs match baseline at settlement
+PASS bank amount/term, payment quotes and issued/paid loan immediately match baseline
+PASS same-state rental authorization and checkpoint creation invalidate finance cache
+PASS revisited bonus updates market, mission, evidence and financial values
+PASS 60 harmless commands: 60 actual renders, 60 writes, zero financial forecasts and one scroll read each
+PASS visible scrollback capped at 400, clear is immediate, archive and current output retained
+PASS bounded export includes omitted-entry count and latest output
+PASS operator switching invalidates cached UI and discards previous terminal archive
+PASS bankruptcy/restore refreshes all finance and mission views and clears abandoned terminal timeline
+PASS mobile-mode navigation retains newly settled financial and mission state
+PASS 0.7F guest progress resumes in 0.7G without schema migration
+PASS legacy save compaction and reverse 0.7F compatibility with playable continuation and drafts
+PASS unchanged command ring skips writes; hints and navigation are committed once, immediately
+PASS local quota failure retains live progress and retries the same checkpoint
+PASS loan and payoff transactions save synchronously and reload with complete ledgers
+Existing 0.7 save retained: Error: Invalid cash ledger
+    at fValidate (game-core.js:627:175)
+    at fAttach (game-core.js:640:58)
+    at cleanCampaign (game-core.js:1146:15)
+    at loadSave (game-core.js:1185:110)
+    at game-core.js:1191:10
+    at game-core.js:2561:4
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at Object.env (tests/regression.cjs:42:5)
+    at fresh (performance/stage2/profile_coach_temp.cjs:36:37)
+PASS damaged ledger rejected and original bytes retained; external checkpoint validation is mandatory
+PASS old cloud save migrates losslessly except redundant fields, compact payload loads in 0.7F
+PASS stale 0.7F device cannot overwrite the newer compact cloud revision
+PASS trusted checkpoint avoids revalidating unchanged finance; cloud flush validates complete payload
+PASS account retries identical payload after local storage failure, preserving draft and dirty state
+PASS 1500-command stress, full campaign, cloud migration and detective hire stay within save limit
+22 Stage 2 focused tests passed.
+
+=== academy-compat ===
+PASS 48 complete lessons; 24 per track, eight per level, explanations, hints and practice
+PASS academy navigation and startup in actual game script
+PASS cross-tier search, no-match state and track switching
+PASS level filtering, lesson selection and next/previous bounds
+PASS dataset, two progressive hints and explicit reveal/hide solution
+PASS separate example and exercise drafts, persistent within session, reset
+PASS example run does not grant exercise completion
+PASS wrong exercise rejected, solution can be tried, checked result persisted
+PASS typed SQL rows and required alias are checked
+PASS stop invalidates late worker messages
+PASS runtime error and offline fallback leave lesson readable
+PASS practice and navigation do not mutate campaign, finance or Studio source
+PASS local completion resumes after refresh; temporary drafts do not persist
+PASS operator progress separated from guest and from cloud schema
+PASS mobile-mode navigation fixture
+PASS storage failure keeps session progress
+PASS all 48 reference solutions execute through actual academy worker protocol using native CPython and SQLite
+PASS native worker errors and output limits handled
+PASS SQL mutation isolated in a disposable training database
+PASS mission source, original workers, cinematics, account module unchanged
+20 Academy focused tests passed.
+
+=== focused ===
+PASS Q14 step 2 explicitly describes the task, format and independent validation
+PASS six progressive hints do not replace code output
+PASS mission study link opens relevant academy lesson
+PASS opt-in worked solution loads but never grants proof
+PASS reproduced reported admin output: visible pass, additional fail, actionable feedback, no reward
+PASS alternate data detects counting successful events as well as failures
+PASS alternative valid Counter solution passes both datasets and separate submission completes Q14
+PASS Q14 worked solution runs correctly in assisted mode
+PASS Q14 worked solution runs correctly in standard mode
+PASS Q14 worked solution runs correctly in expert mode
+PASS missing print produces explicit troubleshooting
+PASS formatted result is distinguished from required scalar
+PASS alternate-only runtime error preserves visible pass and identifies failing dataset
+PASS valid code with earlier debug output and surrounding whitespace accepted
+PASS stop and language switch reject stale worker replies
+PASS account change cancels pending validation and resets guidance
+PASS Q18 solved using native Python in standard mode
+PASS Q18 solved using native Python in expert mode
+PASS Q19 solved using native Python in standard mode
+PASS Q19 solved using native Python in expert mode
+PASS Q13 SQL shows the independent checks and retains the proof gate
+PASS Q17 SQL shows the independent checks and retains the proof gate
+PASS mobile-mode fixture exposes coding guide and hints
+23 Mission Coach focused scenarios passed (real native CPython adapter and simulated DOM/worker transport).
