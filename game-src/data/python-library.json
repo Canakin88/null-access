@@ -1,0 +1,109 @@
+{
+  "scripts": {
+    "summarize_logs.py": {
+      "quest": 7,
+      "flag": "pySummary",
+      "description": "Count total, failed and successful logins.",
+      "code": "# Read all fictional events and count the outcomes.\nimport csv\n\nwith open(\"events.csv\", newline=\"\") as file:\n    events = list(csv.DictReader(file))\n\nfailed = sum(row[\"status\"] == \"failed\" for row in events)\nsuccess = sum(row[\"status\"] == \"success\" for row in events)\nprint(\"LOG SUMMARY\")\nprint(f\"Total events: {len(events)}\")\nprint(f\"Failed events: {failed}\")\nprint(f\"Success events: {success}\")\n",
+      "expected": [
+        "LOG SUMMARY\nTotal events: 5\nFailed events: 3\nSuccess events: 2",
+        "LOG SUMMARY\nTotal events: 6\nFailed events: 5\nSuccess events: 1",
+        "LOG SUMMARY\nTotal events: 4\nFailed events: 2\nSuccess events: 2"
+      ]
+    },
+    "top_account.py": {
+      "quest": 7,
+      "flag": "pyTop",
+      "description": "Group failures by username and identify the leading account.",
+      "code": "# Counter counts how often each failed username appears.\nimport csv\nfrom collections import Counter\n\nwith open(\"events.csv\", newline=\"\") as file:\n    counts = Counter(row[\"username\"] for row in csv.DictReader(file)\n                     if row[\"status\"] == \"failed\")\nprint(\"TOP FAILED ACCOUNT\")\nif counts:\n    username, total = counts.most_common(1)[0]\n    print(f\"{username} — {total} failed events\")\n    print(\"Recommendation: investigate account state\")\nelse:\n    print(\"No failed events\")\n",
+      "expected": [
+        "TOP FAILED ACCOUNT\nghost_admin — 3 failed events\nRecommendation: investigate account state",
+        "TOP FAILED ACCOUNT\nrelay_02 — 4 failed events\nRecommendation: investigate account state",
+        "TOP FAILED ACCOUNT\noperator — 2 failed events\nRecommendation: investigate account state"
+      ]
+    },
+    "timeline.py": {
+      "quest": 7,
+      "flag": "pyTimeline",
+      "description": "Sort login records by timestamp.",
+      "code": "# Sorting fixed-width HH:MM strings orders them chronologically.\nimport csv\n\nwith open(\"events.csv\", newline=\"\") as file:\n    events = sorted(csv.DictReader(file), key=lambda row: row[\"time\"])\n\nprint(\"TIMELINE\")\nprint(\" → \".join(f'{r[\"time\"]} {r[\"username\"]} {r[\"status\"]}'\n                 for r in events))\n",
+      "expected": [
+        "TIMELINE\n08:01 analyst success → 08:02 ghost_admin failed → 08:03 ghost_admin failed → 08:04 ghost_admin failed → 08:05 service_bot success",
+        "TIMELINE\n07:11 trainee success → 07:12 relay_02 failed → 07:13 relay_02 failed → 07:14 trainee failed → 07:15 relay_02 failed → 07:16 relay_02 failed",
+        "TIMELINE\n10:01 reader success → 10:03 operator failed → 10:04 reader success → 10:05 operator failed"
+      ]
+    },
+    "risk_score.py": {
+      "quest": 9,
+      "flag": "pyRisk",
+      "description": "Calculate a teaching risk score from failed events and admin roles.",
+      "code": "# Toy model: 2 points for every failure, plus 3 if an admin failed.\nimport csv\n\nwith open(\"events.csv\", newline=\"\") as file:\n    failures = [r for r in csv.DictReader(file) if r[\"status\"] == \"failed\"]\nwith open(\"users.csv\", newline=\"\") as file:\n    admins = {r[\"username\"] for r in csv.DictReader(file) if r[\"role\"] == \"admin\"}\n\nprivileged = any(r[\"username\"] in admins for r in failures)\nfailure_score = len(failures) * 2\nadmin_score = 3 * int(privileged)\nscore = failure_score + admin_score\n\nprint(f\"TRAINING RISK SCORE: {score}\")\nprint(f\"{len(failures)} failed attempts × 2 = {failure_score}\")\nprint(f\"Privileged account flag = {admin_score}\")\nprint(f\"Total = {score} (teaching example only)\")\n",
+      "expected": [
+        "TRAINING RISK SCORE: 9\n3 failed attempts × 2 = 6\nPrivileged account flag = 3\nTotal = 9 (teaching example only)",
+        "TRAINING RISK SCORE: 13\n5 failed attempts × 2 = 10\nPrivileged account flag = 3\nTotal = 13 (teaching example only)",
+        "TRAINING RISK SCORE: 4\n2 failed attempts × 2 = 4\nPrivileged account flag = 0\nTotal = 4 (teaching example only)"
+      ]
+    },
+    "explain_risk.py": {
+      "quest": 9,
+      "flag": "pyExplain",
+      "description": "Explain each component of a simple risk score.",
+      "code": "# The score uses the same inputs as risk_score.py.\nimport csv\n\nwith open(\"events.csv\", newline=\"\") as file:\n    failures = [r for r in csv.DictReader(file) if r[\"status\"] == \"failed\"]\nwith open(\"users.csv\", newline=\"\") as file:\n    admins = {r[\"username\"] for r in csv.DictReader(file) if r[\"role\"] == \"admin\"}\nfailure_points = 2 * len(failures)\nprivilege_points = 3 * int(any(r[\"username\"] in admins for r in failures))\n\nprint(\"RISK EXPLANATION\")\nprint(f\"Failed attempts: +{failure_points}\")\nprint(f\"Privileged account: +{privilege_points}\")\nprint(f\"Total: {failure_points + privilege_points}\")\nprint(\"This toy score is not a production detection model.\")\n",
+      "expected": [
+        "RISK EXPLANATION\nFailed attempts: +6\nPrivileged account: +3\nTotal: 9\nThis toy score is not a production detection model.",
+        "RISK EXPLANATION\nFailed attempts: +10\nPrivileged account: +3\nTotal: 13\nThis toy score is not a production detection model.",
+        "RISK EXPLANATION\nFailed attempts: +4\nPrivileged account: +0\nTotal: 4\nThis toy score is not a production detection model."
+      ]
+    },
+    "export_risk.py": {
+      "quest": 9,
+      "flag": "pyExport",
+      "description": "Produce a CSV-style risk report using calculated values.",
+      "code": "# Export a CSV preview to the console instead of writing a real report.\nimport csv\nimport sys\n\nwith open(\"events.csv\", newline=\"\") as file:\n    failures = [r for r in csv.DictReader(file) if r[\"status\"] == \"failed\"]\nwith open(\"users.csv\", newline=\"\") as file:\n    admins = {r[\"username\"] for r in csv.DictReader(file) if r[\"role\"] == \"admin\"}\nprivileged = int(any(r[\"username\"] in admins for r in failures))\n\nprint(\"SIMULATED CSV PREVIEW\")\nwriter = csv.writer(sys.stdout, lineterminator=\"\\n\")\nwriter.writerow([\"metric\", \"value\"])\nwriter.writerows([\n    [\"failed_attempts\", len(failures)],\n    [\"privileged_flag\", privileged],\n    [\"risk_score\", len(failures) * 2 + privileged * 3],\n])\n",
+      "expected": [
+        "SIMULATED CSV PREVIEW\nmetric,value\nfailed_attempts,3\nprivileged_flag,1\nrisk_score,9",
+        "SIMULATED CSV PREVIEW\nmetric,value\nfailed_attempts,5\nprivileged_flag,1\nrisk_score,13",
+        "SIMULATED CSV PREVIEW\nmetric,value\nfailed_attempts,2\nprivileged_flag,0\nrisk_score,4"
+      ]
+    },
+    "correlate_case.py": {
+      "quest": 10,
+      "flag": "capPython",
+      "description": "Compare the locked-account records with repeated login failures.",
+      "code": "# Correlate two fictional datasets on the shared username field.\nimport csv\nfrom collections import Counter\n\nwith open(\"users.csv\", newline=\"\") as file:\n    locked = [r[\"username\"] for r in csv.DictReader(file) if r[\"status\"] == \"locked\"]\nwith open(\"events.csv\", newline=\"\") as file:\n    failures = Counter(r[\"username\"] for r in csv.DictReader(file)\n                       if r[\"status\"] == \"failed\")\n\nprint(\"CASE CORRELATION\")\naccount = locked[0] if locked else None\nif account:\n    print(f\"SQL evidence: {account} account_state=locked\")\n    print(f\"Python evidence: {failures[account]} failed events\")\n    print(\"Correlation: \" + (\"consistent with training incident\"\n                             if failures[account] >= 2 else \"insufficient evidence\"))\nelse:\n    print(\"No locked account in this dataset\")\n",
+      "expected": [
+        "CASE CORRELATION\nSQL evidence: ghost_admin account_state=locked\nPython evidence: 3 failed events\nCorrelation: consistent with training incident",
+        "CASE CORRELATION\nSQL evidence: relay_02 account_state=locked\nPython evidence: 4 failed events\nCorrelation: consistent with training incident",
+        "CASE CORRELATION\nSQL evidence: operator account_state=locked\nPython evidence: 2 failed events\nCorrelation: consistent with training incident"
+      ]
+    },
+    "executive_summary.py": {
+      "quest": 10,
+      "flag": "pyExecutive",
+      "description": "Render a short case summary based on a fictional case record.",
+      "code": "# A JSON case record contains the verified status and evidence types.\nimport json\n\nwith open(\"case.json\") as file:\n    case = json.load(file)\nprint(\"EXECUTIVE SUMMARY\")\nprint(f'Case {case[\"id\"]} {case[\"status\"]}')\nprint(\"Evidence: \" + \" + \".join(case[\"evidence\"]))\nprint(\"Disposition: \" + case[\"disposition\"])\n",
+      "expected": [
+        "EXECUTIVE SUMMARY\nCase CASE-10 closed\nEvidence: locked account + repeated failed events\nDisposition: training case resolved",
+        "EXECUTIVE SUMMARY\nCase CASE-42 reviewed\nEvidence: locked account + login anomaly\nDisposition: awaiting review",
+        "EXECUTIVE SUMMARY\nCase CASE-88 open\nEvidence: audit record\nDisposition: follow-up required"
+      ]
+    }
+  },
+  "fixtures": [
+    {
+      "events.csv": "time,username,status\n08:01,analyst,success\n08:02,ghost_admin,failed\n08:03,ghost_admin,failed\n08:04,ghost_admin,failed\n08:05,service_bot,success\n",
+      "users.csv": "id,username,role,status\n1,analyst,analyst,active\n2,ghost_admin,admin,locked\n3,service_bot,service,active\n4,analyst2,analyst,active\n",
+      "case.json": "{\"id\": \"CASE-10\", \"status\": \"closed\", \"evidence\": [\"locked account\", \"repeated failed events\"], \"disposition\": \"training case resolved\"}"
+    },
+    {
+      "events.csv": "time,username,status\n07:13,relay_02,failed\n07:11,trainee,success\n07:14,trainee,failed\n07:12,relay_02,failed\n07:15,relay_02,failed\n07:16,relay_02,failed\n",
+      "users.csv": "id,username,role,status\n1,relay_02,analyst,locked\n2,trainee,admin,active\n",
+      "case.json": "{\"id\": \"CASE-42\", \"status\": \"reviewed\", \"evidence\": [\"locked account\", \"login anomaly\"], \"disposition\": \"awaiting review\"}"
+    },
+    {
+      "events.csv": "time,username,status\n10:01,reader,success\n10:05,operator,failed\n10:03,operator,failed\n10:04,reader,success\n",
+      "users.csv": "id,username,role,status\n1,operator,analyst,locked\n2,reader,service,active\n",
+      "case.json": "{\"id\": \"CASE-88\", \"status\": \"open\", \"evidence\": [\"audit record\"], \"disposition\": \"follow-up required\"}"
+    }
+  ]
+}

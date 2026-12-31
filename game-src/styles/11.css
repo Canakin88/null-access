@@ -1,0 +1,16 @@
+
+#accountOpen{border-color:var(--cyan);color:var(--cyan);white-space:normal}
+#accountDialog{width:min(590px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--cyan);border-radius:8px;padding:clamp(16px,4vw,27px);box-shadow:0 12px 70px #000b;font:inherit}
+#accountDialog::backdrop{background:#010609d9;backdrop-filter:blur(4px)}
+#accountDialog h2{margin:0;color:var(--cyan);font-size:20px;letter-spacing:1px}
+#accountDialog p{line-height:1.55;margin:10px 0}
+#accountDialog label{display:block;color:var(--muted);margin:9px 0 4px;font-size:12px}
+#accountDialog input,#accountDialog select{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;color:var(--text);font:inherit}
+#accountDialog button{min-height:44px;white-space:normal;text-align:center}
+.ac-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ac-actions button{flex:1 1 155px}
+.ac-status{border-left:3px solid var(--cyan);background:var(--bg);padding:10px;overflow-wrap:anywhere;min-height:40px}
+.ac-status[data-error="true"]{border-color:var(--red);color:var(--red)}
+#accountDialog [hidden]{display:none!important}.ac-chip{display:inline-flex;align-items:center;gap:8px;color:var(--green)}
+#acAvatarIcon{font-size:26px}.ac-small{font-size:12px;color:var(--muted)}
+#acClose{float:right;min-width:44px}#acNotice{color:var(--muted)}
+@media(max-width:600px){#accountDialog{margin:auto;max-height:calc(100dvh - 16px)}.ac-actions button{flex:1 1 100%}}

@@ -1,0 +1,30 @@
+
+/* Academy uses the existing NULL//OS theme, editor and touch conventions. */
+.acd{--acd-accent:var(--cyan);min-width:0}
+.acd-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px);gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(128deg,var(--panel2),var(--panel))}
+.acd-header h3{font-size:1.45em;margin:.15em 0 .4em}.acd-header p{line-height:1.5;margin:.3em 0}
+.acd-progress{display:grid;gap:8px}.acd-progress strong{color:var(--green);font-family:var(--mono)}.acd-progress progress{width:100%;height:10px;accent-color:var(--green)}.acd-progress small{color:var(--muted);line-height:1.4}
+.acd-top{margin:14px 0}.acd-track{display:flex;gap:8px;align-items:center}.acd-track span{font-size:.8em;color:var(--cyan);font-weight:700}.acd-track[aria-pressed=true]{border-color:var(--green);background:var(--panel2);box-shadow:inset 0 -2px var(--green)}.acd-track small{color:var(--muted)}
+.acd-recommend{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border-left:3px solid var(--cyan);padding:10px 12px;background:var(--panel2);margin-bottom:16px}.acd-recommend[hidden]{display:none}
+.acd-layout{display:grid;grid-template-columns:minmax(175px,245px) minmax(0,1fr);gap:15px;align-items:start}
+.acd-sidebar{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:10px;display:grid;gap:8px;min-width:0}
+.acd-sidebar input,.acd-sidebar select{width:100%;min-width:0;padding:9px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+.acd-sidebar label{font-size:.84em}.acd-sidebar p{margin:0;font-size:.8em}
+.acd-lessons{display:grid;gap:5px;max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.acd-lessons button{display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.3;min-height:42px;border:1px solid transparent;background:transparent;color:var(--text);padding:9px;word-break:normal}
+.acd-lessons button[aria-current=true]{border-color:var(--cyan);background:var(--panel2);color:var(--cyan)}
+.acd-lessons button span:first-child{color:var(--muted);font: .78em var(--mono);flex:none}.acd-lessons button span:last-child{color:var(--green);margin-left:auto;flex:none}
+.acd-main{min-width:0;display:grid;gap:12px}.acd-lessonhead{padding:8px 3px 0}.acd-lessonhead h3{font-size:1.32em;margin:.25em 0}.acd-lessonhead p,.acd-main li,.acd-main p{line-height:1.6;overflow-wrap:anywhere}
+.acd-mission{color:var(--cyan);font-size:.85em}.acd-block{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.acd-block h4{margin:0 0 9px;color:var(--text);font-size:1em}.acd-block h4:not(:first-child){margin-top:14px}.acd-block ul{margin:4px 0 16px;padding-left:22px}.acd-block li+li{margin-top:5px}
+.acd pre{margin:8px 0;max-width:100%;max-height:330px;overflow:auto;white-space:pre;overflow-wrap:normal;word-break:normal;line-height:1.5;padding:12px;color:var(--text);background:#050b10;border:1px solid var(--line);font-family:var(--mono)}
+.acd-block details{margin:10px 0}.acd-block summary{cursor:pointer;color:var(--cyan);padding:5px 0}
+.acd-mistake{background:var(--panel2);border-left:3px solid var(--amber);padding:8px 10px;margin:10px 0 0}.acd-mistake strong{color:var(--amber);display:block;margin-bottom:3px}
+.acd-hint{border-left:3px solid var(--cyan);padding:9px 12px;background:var(--panel2)}.acd-playhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.acd-playhead p{margin:0}.acd-playhead h4{margin:0}
+.acd #acdCode{min-height:220px}.acd #acdHighlight{margin:0;max-height:none}.acd #acdOutput{min-height:76px;white-space:pre-wrap;overflow-wrap:anywhere}
+.acd #acdStatus[data-state=pass],.acd #acdChecked{color:var(--green)}.acd #acdStatus[data-state=error]{color:var(--red)}.acd #acdStatus[data-state=warn]{color:var(--amber)}
+.acd-next{justify-content:space-between;padding-bottom:14px}.acd-next span{flex-basis:100%}
+.acd button:focus-visible,.acd select:focus-visible,.acd input:focus-visible,.acd summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.acd [hidden]{display:none!important}
+@media(max-width:860px){.acd-layout{grid-template-columns:1fr}.acd-sidebar{grid-template-columns:minmax(0,1fr);gap:6px}.acd-lessons{max-height:185px}.acd-header{grid-template-columns:1fr}.acd-progress{max-width:100%}.acd button{min-height:44px}.acd-block{padding:11px}.acd-main{gap:10px}}
+#academy.osfloat .acd-layout{grid-template-columns:1fr}#academy.osfloat .acd-lessons{max-height:190px}
+@media(forced-colors:active){.acd-lessons button[aria-current=true],.acd-track[aria-pressed=true]{border:2px solid Highlight}}
