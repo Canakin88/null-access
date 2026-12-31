@@ -1,0 +1,9 @@
+.mission-coach{border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:9px;background:var(--panel2);padding:13px;margin:10px 0 14px;min-width:0}
+.mission-coach h3{margin:0;font-size:1.03em;color:var(--cyan)}.mission-coach p{line-height:1.5;margin:8px 0;overflow-wrap:anywhere}.mission-coach button{min-height:42px}
+.mission-coach .coach-format{padding:8px 10px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.mission-coach .coach-hint{padding:9px 10px;border-left:3px solid var(--amber);background:var(--panel)}
+.mission-coach .coach-report{margin-top:12px;border:1px solid var(--line);border-radius:7px;padding:10px;background:var(--panel)}
+.coach-report[data-state=pass] strong{color:var(--green)}.coach-report[data-state=fail] strong{color:var(--amber)}.coach-report ul{margin:7px 0;padding-left:20px}.coach-report li{margin:4px 0;overflow-wrap:anywhere}
+.coach-report li[data-state=pass]{color:var(--green)}.coach-report li[data-state=fail]{color:var(--amber)}.mission-coach [hidden]{display:none!important}
+#stCoachSource{white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal;max-height:280px}
+@media(max-width:700px){.mission-coach{padding:10px}.mission-coach button{min-height:44px}.mission-coach .ui-row{flex-wrap:wrap}}
