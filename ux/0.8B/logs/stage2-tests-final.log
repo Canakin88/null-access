@@ -1,0 +1,23 @@
+PASS difficulty, quote, forecast, bank and dashboard match baseline after in-place mode changes
+PASS mission flags, hints, rewards and unchanged view outputs match baseline at settlement
+PASS bank amount/term, payment quotes and issued/paid loan immediately match baseline
+PASS same-state rental authorization and checkpoint creation invalidate finance cache
+PASS revisited bonus updates market, mission, evidence and financial values
+PASS 60 harmless commands: 60 actual renders, 60 writes, zero financial forecasts and one scroll read each
+PASS visible scrollback capped at 400, clear is immediate, archive and current output retained
+PASS bounded export includes omitted-entry count and latest output
+PASS operator switching invalidates cached UI and discards previous terminal archive
+PASS bankruptcy/restore refreshes all finance and mission views and clears abandoned terminal timeline
+PASS mobile-mode navigation retains newly settled financial and mission state
+PASS 0.7F guest progress resumes in 0.8B without schema migration
+PASS legacy save compaction and reverse 0.7F compatibility with playable continuation and drafts
+PASS unchanged command ring skips writes; hints and navigation are committed once, immediately
+PASS local quota failure retains live progress and retries the same checkpoint
+PASS loan and payoff transactions save synchronously and reload with complete ledgers
+PASS damaged ledger rejected and original bytes retained; external checkpoint validation is mandatory
+PASS old cloud save migrates losslessly except redundant fields, compact payload loads in 0.7F
+PASS stale 0.7F device cannot overwrite the newer compact cloud revision
+PASS trusted checkpoint avoids revalidating unchanged finance; cloud flush validates complete payload
+PASS account retries identical payload after local storage failure, preserving draft and dirty state
+PASS 1500-command stress, full campaign, cloud migration and detective hire stay within save limit
+22 Stage 2 focused tests passed.

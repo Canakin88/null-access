@@ -33,11 +33,11 @@ function switchSlot(uid,raw,alias){
   osFolder='/home/rookie';osSelected='';$('osSearch').value='';$('osPreview').textContent='';$('osFileName').textContent='Select a file';$('osRead').disabled=true;
   document.querySelectorAll('.screenview').forEach(uiResetWindow);
   osOpen.clear();osOpen.add('desktop');osOpen.add('game');printWelcome();render();setView(osApps[save.currentView]?save.currentView:'desktop');
-  if(!save.seen.includes(0)){storyQueue=[1];showStory(0)}else if(!save.seen.includes(Math.ceil(save.level/4)))showStory(Math.ceil(save.level/4));
+  obPrepareIntro();if(!save.seen.includes(0)){storyQueue=[1];showStory(0)}else if(!save.seen.includes(Math.ceil(save.level/4)))showStory(Math.ceil(save.level/4));
  }finally{accountHydrating=false;}
  $('saveState').textContent=accountSlot?'account checkpoint':'saved locally';if(!accountSlot){parkedGuest=null;parkedGuestKeys=null;persist();studioSave();osApply();}
 }
-function resumeGuestStory(){if(accountSlot)return;if(!save.seen.includes(0)){storyQueue=[1];showStory(0)}else if(!save.seen.includes(Math.ceil(save.level/4)))showStory(Math.ceil(save.level/4));persist()}
+function resumeGuestStory(){if(accountSlot)return;obPrepareIntro();if(!save.seen.includes(0)){storyQueue=[1];showStory(0)}else if(!save.seen.includes(Math.ceil(save.level/4)))showStory(Math.ceil(save.level/4));persist()}
 window.NullGameAccount=Object.freeze({resumeGuestStory,snapshot,guestSnapshot,freshSnapshot,cleanBundle,packBundle:p8PackBundle,currentPayload:p8CurrentPayload,switchSlot,slot:()=>accountSlot,saveStatus:text=>{$('saveState').textContent=text}});
 
 p9Setup();p10Setup();printWelcome();render();if(fCopyLegacy&&!accountHydrating)studioSave();if(!restoringAccount)resumeGuestStory();setView(osApps[save.currentView]?save.currentView:'desktop');accountHydrating=false;$('bootWarning').hidden=true;

@@ -1,0 +1,6 @@
+73aa71f3247e36bd9bf455db0a7800d25fd2369fa415c95bf1bcb9a0a906dac3  NULL_ACCESS_Build_0_8A.html
+9f563b669a38779192f716e0d2e054e3d2810d26fd2827e9c44e5c71d26cbe0c  web/0.8A-mobile/index.html
+919381e53b98e7b1ff802da06ca1f5ee5541ab8e03bf1d05cff581db94235a8d  game-src/modules/99-account.js
+d908f943f4490884a5e7bfbee4ad2a2f2fc0df77de6d143dbf627963f2465bb8  game-src/modules/01-campaign.js
+9706dc8807192e76388b9e1c9844cdfe083a66b3aa3b67ffefe803a7ab672d7c  game-src/modules/02-finance.js
+c0487f65795c737b9a7590f51317c0e1a3d35215d4f605cea89d395a46c85221  game-src/modules/07-persistence.js

@@ -143,7 +143,7 @@ function evidenceSubmitFeedback(m,s,arg){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  $('p7ExportTerminal').onclick=p7TerminalExport;
-function printWelcome(){line('NULL//ACCESS terminal v0.8A DEV','info');line('Simulated shell ready. No real network access is available.','dim');line('Type help to view commands, or begin with pwd.','dim');line('');announceMission();}
+function printWelcome(){line('NULL//ACCESS terminal v0.8B DEV','info');line('Simulated shell ready. No real network access is available.','dim');line('Type help to view commands, or begin with pwd.','dim');line('');announceMission();}
 function announceMission(){const m=active();toast('NEW OPERATION // LEVEL '+String(m.level).padStart(2,'0'),m.title+' — '+m.desc,'mission');if(!save.bonuses.includes(m.level))toast('BONUS OBJECTIVE AVAILABLE',m.bonusTitle+' · Earn an extra $'+m.bonus,'bonus');line('NEW OPERATION // LEVEL '+String(m.level).padStart(2,'0')+': '+m.title,'info');line(m.desc,'dim');if(m.brief)line('BRIEFING // '+m.brief,'dim');line('HINT AVAILABLE: type hint for a graduated clue; repeat it for a more direct hint.','warn');m.steps.forEach((x,i)=>line('['+(x.test(save.states[m.level]||{})?'✓':' ')+'] '+(i+1)+'. '+uiObjectiveLabel(m,x)));line('BONUS: '+m.bonusTitle+' (+$'+m.bonus+')','warn');line('');}
 function toast(title,message,type='mission'){uiToast(title,message,type)}
 function currentSteps(){return active().steps}
@@ -209,12 +209,12 @@ function hint(){
  $('quickHint').textContent=h.text;persist();
 }
 function run(raw){
-  p7CommandDepth++;
+  const before=obCurrent();p7CommandDepth++;
   try{return p7RunCommand(raw);}
   finally{
    if(--p7CommandDepth===0){
     try{p7FlushTerminal();
-     if(p7RenderPending){p7RenderPending=false;render();}
+     if(p7RenderPending){p7RenderPending=false;render();}obAfterCommand(before,raw);
     }finally{if(p8SavePending)persist();}
    }
   }
@@ -251,5 +251,5 @@ $('command').addEventListener('keydown',c8Key);
 function executeCommand(){const input=$('command');const value=input.value;if(!value.trim()){input.focus();return}try{run(value)}catch(err){line('INTERNAL GAME ERROR: '+(err&&err.message?err.message:'command failed'),'error');line('Your save was kept where possible. Try another command or reload the game.','dim');console.error(err)}input.value='';c8CloseComplete();historyCursor=save.commands.length;if(save.currentView==='game'&&!$('story05').open)input.focus()}
 $('commandForm').addEventListener('submit',e=>{e.preventDefault();executeCommand()});
 
-$('hintBtn').onclick=()=>{setView('game');hint();uiRenderMission()};$('reset').onclick=()=>{if(confirm('Reset all progress, cash and upgrades?')){studioStop('Runtime reset');save=cleanCampaign(null);fGuestStorageBlocked=false;revisit=0;historyCursor=0;uiResetPresentation();storyQueue=[1];showStory(0);cwd='/home/rookie';connectedHost='';p7ClearTerminal(true);printWelcome();render();setView('game')}};
+$('hintBtn').onclick=()=>{setView('game');hint();uiRenderMission()};$('reset').onclick=()=>{if(confirm('Reset all progress, cash and upgrades?')){studioStop('Runtime reset');save=cleanCampaign(null);fGuestStorageBlocked=false;revisit=0;historyCursor=0;uiResetPresentation();obPrepareIntro();storyQueue=[1];showStory(0);cwd='/home/rookie';connectedHost='';p7ClearTerminal(true);printWelcome();render();setView('game')}};
 

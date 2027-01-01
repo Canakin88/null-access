@@ -1,0 +1,15 @@
+PASS All 20 missions have nonempty, objective-specific hint plans
+PASS Quest 1 advances and resets hint scope on each objective; stale hint cleared
+PASS Terminal, mission panel and RELAY share objective-scoped hints
+PASS Home and context show the identical net quote after Quest 1
+PASS Requesting a hint no longer replaces net quote with gross reward
+PASS Quest 2 settlement explains the actual weekly debit and wallet movement, using the ledger
+PASS New operation and bonus alerts do not evict the latest mission settlement
+PASS Completed quests never advertise a repeated core reward; unfinished bonus help remains available
+PASS Global Resume routes from Academy to the active quest, not a revisited bonus
+PASS Legacy mission-wide hint counts do not skip to answers or use old step hints
+PASS Resume routes an incomplete coding objective directly to Code Studio, with relevant hint
+PASS Mobile DOM fixture preserves keyboard-friendly collapsed assistant and global resume
+PASS Guest save reload retains exact completed quests and finance state
+PASS Assistant and alert stack share a dedicated normal-flow rail; mobile CSS places them in a column
+14 UX foundation scenarios passed (simulated DOM; CSS structural checks, not physical layout).

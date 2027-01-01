@@ -64,7 +64,7 @@ function p10Setup(){
  p10Visibility();
 }
 
-let storyQueue=[];function showStory(n){if(!save.seen.includes(n))save.seen.push(n);if(n===0){c7StoryBegin();persist();return;}c7StoryLeave();c7CancelVoice('relay');const [title,body]=stories[n];$('storyTitle').textContent=title;$('storyText').textContent=body+c4Story(n);uiStoryOpen();c8ChapterShow(n);c8FilmSelect();startMatrix();persist();}
+let storyQueue=[];function showStory(n){if(!save.seen.includes(n))save.seen.push(n);if(n===0){c7StoryBegin();persist();return;}c7StoryLeave();c7CancelVoice('relay');const [title,body]=stories[n];$('storyTitle').textContent=title;$('storyText').textContent=body+c4Story(n);uiStoryOpen();c8ChapterShow(n);c8FilmSelect();if(n===1&&obLaunchPending)$('storyNext').textContent='Open terminal';startMatrix();persist();}
 $('storyNext').onclick=()=>{if(c7StoryNext())return;if(storyQueue.length)showStory(storyQueue.shift());else {uiStoryClose();}};
 // Virtual time advances exclusively through the financial engine.
 function renderCampaign(){const m=active();$('codingTask').textContent=m.lang?('MISSION '+m.level+': '+({13:'Use payments table to SUM flagged amounts. Return one value.',14:'Read access_logs.csv and print the username with most failed attempts.',17:'Use payments table to return the region of the largest flagged payment.',18:'Read message.txt and decode its base64 contents; print the decoded text.',19:'Count failed rows in access_logs.csv and print the count.'}[m.level])+' Use '+m.lang+'.'):'Free practice — no campaign coding objective here.';fCapture();p7RefreshFinance();}
@@ -84,7 +84,7 @@ function c7ModeSync(){
  for(const id of ['c7IntroMode','c7SettingsMode']){const el=$(id);if(el){el.value=c7Mode();el.disabled=!c7CanChangeMode();}}
  $('c7IntroModeDetail').textContent=c7ModeText();$('c7SettingsModeDetail').textContent=c7ModeText();
 }
-function c7SetMode(mode){if(!Object.hasOwn(c7Difficulty,mode)||!c7CanChangeMode()){c7ModeSync();return false;}const ok=mode===c7Mode()||fMode(mode);c7ModeSync();c7RelayRender();return ok;}
+function c7SetMode(mode){if(!Object.hasOwn(c7Difficulty,mode)||!c7CanChangeMode()){c7ModeSync();return false;}const ok=mode===c7Mode()||fMode(mode);c7ModeSync();c7RelayRender();obRender();return ok;}
 // Expert coding verification: a third independent synthetic dataset, not a higher financial reward.
 const c7Third={
  E1:{csv:'time,relay,status,marker\n10:00,relay-8,VERIFIED,MINT\n10:01,relay-9,VERIFIED,COPPER\n10:02,relay-10,CORRUPT,SILVER\n',expected:'SILVER'},
@@ -236,7 +236,7 @@ const c7Scenes=[
 ];
 let c7IntroIndex=-1,c7StoryPlaying=false,c7SceneTimer=null,c7SceneSerial=0;
 function c7StoryHalt(){c7StoryPlaying=false;++c7SceneSerial;clearTimeout(c7SceneTimer);c7SceneTimer=null;c7CancelVoice('story');$('c7StoryPlay').textContent=c7VoiceAvailable()?'Play narrated story':'Play visual story';}
-function c7StoryLeave(){c8ChapterClose();c7StoryHalt();c7IntroIndex=-1;$('story05').dataset.c7Intro='false';$('c7StoryControls').hidden=true;$('c7IntroModeArea').hidden=true;$('storyNext').textContent='Continue';}
+function c7StoryLeave(){c8ChapterClose();c7StoryHalt();c7IntroIndex=-1;$('story05').dataset.c7Intro='false';$('c7StoryControls').hidden=true;$('c7IntroModeArea').hidden=true;$('storyNext').textContent='Continue';$('obStoryChoice').hidden=true;}
 function c7StoryDraw(index){
  c7IntroIndex=index;const scene=c7Scenes[index];$('story05').dataset.c7Intro='true';
  $('storyArt').innerHTML='<div class="c7-story-frame" data-scene="'+index+'" role="img" aria-label="'+escapeText(scene.alt)+'"></div>';
@@ -244,7 +244,7 @@ function c7StoryDraw(index){
  $('c7StoryControls').hidden=false;$('c7IntroModeArea').hidden=!(index===0&&c7CanChangeMode());$('c7StoryPrev').disabled=index===0;
  $('c7StoryPlay').textContent=c7StoryPlaying?'Pause story':c7VoiceAvailable()?'Play narrated story':'Play visual story';
  $('storyNext').textContent=index===c7Scenes.length-1?'Begin mission':'Next scene';$('storySkip').hidden=false;
- c7ModeSync();
+ c7ModeSync();obIntroChoice(index);
 }
 function c7StoryBegin(){
  c7StoryLeave();c7CancelVoice('relay');c7StoryDraw(0);uiStoryOpen();$('storySkip').hidden=false;startMatrix();

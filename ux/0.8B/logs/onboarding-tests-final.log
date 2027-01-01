@@ -1,0 +1,14 @@
+PASS First-run cinematic leads directly to a guided terminal, preserving starting cash and date
+PASS Insert does not execute; Run validates the real objective and advances the lesson
+PASS Insert never overwrites an existing command draft
+PASS Mistakes are recoverable and do not settle missions or cost time or cash
+PASS Quest 1 settles once via unchanged campaign and provides contextual Quest 2 handoff
+PASS Refresh resumes the training step; Quest 2 teaches filtering without disclosing the proof answer; graduation follows actual settlement
+PASS Graduation is dismissible with no added reward or storyline gate
+PASS Independent route, re-enable, and persistent device preference preserve real objectives
+PASS Expert defaults to independent and Skip introduction opens the game without financial activity
+PASS Mobile DOM fixture supports guided touch insertion and Run
+PASS Returning players are not forced into training; cinematic replay does not reroute or change progress
+PASS Revisiting a completed bonus does not re-enable onboarding
+PASS Guide is normal-flow, near terminal input, with mobile styles and accessible live feedback
+13 onboarding scenarios passed (simulated DOM, real game logic).

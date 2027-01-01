@@ -36,3 +36,17 @@ body[data-p10-story=true] .ticker-track,body[data-p10-story=true] .net-scan,body
  .ux-signal-rail .c7-portrait{width:52px}
 }
 @media(max-width:360px){.header-actions{gap:3px}.header-actions #uxResume{font-size:.68em;padding:5px}.ux-signal-rail .c7-portrait{width:44px}}
+
+/* 0.8B — compact training in the actual terminal, never an overlay. */
+.ob-panel{margin:0;padding:12px 14px;background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 92%,var(--cyan)),var(--panel));border-block:1px solid var(--line);border-inline-start:3px solid var(--cyan);min-width:0}
+.ob-panel[hidden],.ob-panel [hidden],.ob-story-choice[hidden]{display:none!important}
+.ob-top,.ob-bottom,.ob-example{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ob-top{justify-content:space-between}.ob-kicker{font-size:.73rem;font-weight:700;letter-spacing:.075em;color:var(--cyan)}
+.ob-panel progress{width:clamp(64px,15%,140px);height:7px;accent-color:var(--green)}
+.ob-panel h3{margin:6px 0;font-size:1rem;color:var(--text)}
+.ob-panel p{margin:4px 0;color:var(--muted);line-height:1.35;font-size:.84rem}
+.ob-panel .ob-tip{color:var(--text)}
+.ob-example{margin:8px 0}.ob-example code{flex:1;min-width:0;overflow-wrap:anywhere;background:var(--bg);color:var(--green);border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:.9rem;font-weight:700}
+.ob-panel button{min-height:40px;white-space:normal}.ob-bottom{justify-content:space-between}.ob-bottom p{flex:1;min-width:150px}
+.ob-story-choice{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:10px 0}.ob-story-choice label{display:block;color:var(--cyan);font-weight:700;margin-bottom:6px}.ob-story-choice select{width:100%;min-height:44px;color:var(--text);background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:5px;font:inherit}.ob-story-choice p{margin:7px 0 0}
+@media(max-width:850px){.ob-panel{padding:9px 10px}.ob-panel button{min-height:44px}.ob-top{gap:6px}.ob-kicker{letter-spacing:.025em}.ob-example code{flex:1 1 135px}.ob-bottom p{min-width:120px}.ob-panel h3{margin:4px 0}}

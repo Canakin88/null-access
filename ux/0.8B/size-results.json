@@ -1,0 +1,48 @@
+{
+  "standalone": {
+    "bytes": 1030092,
+    "gzipBytes": 538784
+  },
+  "webHTML": {
+    "bytes": 56300,
+    "gzipBytes": 18932
+  },
+  "webInitialShell": {
+    "bytes": 640070,
+    "gzipBytes": 258651
+  },
+  "lazyVideos": {
+    "1": {
+      "bytes": 49175,
+      "gzipBytes": 47244
+    },
+    "2": {
+      "bytes": 48749,
+      "gzipBytes": 46945
+    },
+    "3": {
+      "bytes": 52904,
+      "gzipBytes": 50992
+    },
+    "4": {
+      "bytes": 48795,
+      "gzipBytes": 46866
+    },
+    "5": {
+      "bytes": 54112,
+      "gzipBytes": 52106
+    },
+    "6": {
+      "bytes": 53394,
+      "gzipBytes": 51445
+    }
+  },
+  "baseline": {
+    "bytes": 1021631,
+    "gzipBytes": 535787
+  },
+  "stage4": {
+    "bytes": 1025506,
+    "gzipBytes": 537147
+  }
+}
