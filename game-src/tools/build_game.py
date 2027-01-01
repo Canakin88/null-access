@@ -3,7 +3,7 @@ Only Python standard library is needed for regular builds."""
 from pathlib import Path
 import re,json,hashlib,base64,shutil,gzip
 src=Path(__file__).resolve().parents[1];root=src.parent
-version='0.8B';web=root/'web'/version;assets=web/'assets';assets.mkdir(parents=True,exist_ok=True)
+version='0.8C';web=root/'web'/version;assets=web/'assets';assets.mkdir(parents=True,exist_ok=True)
 def compact(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
 def hashname(name,raw):p=Path(name);return f'{p.stem}.{hashlib.sha256(raw).hexdigest()[:12]}{p.suffix}'
 def write_hashed(name,raw):
@@ -91,7 +91,7 @@ for f in assets.iterdir():
 def size(path):raw=path.read_bytes();return {'bytes':len(raw),'gzipBytes':len(gzip.compress(raw,mtime=0))}
 initial=[web/f for f in files]
 metrics={'standalone':size(out),'webHTML':size(web/'index.html'),'webInitialShell':{'bytes':sum(size(f)['bytes'] for f in initial),'gzipBytes':sum(size(f)['gzipBytes'] for f in initial)},'lazyVideos':{k:size(web/v) for k,v in urls.items()},'baseline':size(root/'NULL_ACCESS_Build_0_7L.html'),'stage4':size(root/'NULL_ACCESS_Build_0_7M.html') if (root/'NULL_ACCESS_Build_0_7M.html').exists() else None}
-(root/'ux/0.8B').mkdir(parents=True,exist_ok=True)
-(root/'ux/0.8B/size-results.json').write_text(json.dumps(metrics,indent=2)+'\n')
+(root/'ux/0.8C').mkdir(parents=True,exist_ok=True)
+(root/'ux/0.8C/size-results.json').write_text(json.dumps(metrics,indent=2)+'\n')
 print('Generated',out.name,web.relative_to(root),'cache version',version+'-'+sha)
 print(json.dumps(metrics,indent=2))

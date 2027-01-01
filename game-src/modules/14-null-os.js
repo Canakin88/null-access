@@ -47,13 +47,13 @@ function uiNextApp(m){
  if(m.lang&&m.steps.findIndex(x=>!x.test(flags))===1){c8Back();if(studioLang!==m.lang)studioSwitch(m.lang);return 'studio';}return 'game';
 }
 function uiOpenCurrent(){
- if(!fActive()){setView('campaign');return;}revisit=0;uiChapter='active';uiBonusHint=null;render();
+ if(!fActive()){setView('campaign');return;}revisit=0;uiChapter='active';uiBonusHint=null;egShowBrief(false);render();
  if(save.completed.length===missions.length)setView('campaign');
  else setView(uiNextApp(active()));
 }
 function uiSelectMission(n){
  if(!fActive()){setView('campaign');return false;}if(!Number.isInteger(n)||n<1||n>save.level||n>missions.length)return false;
- revisit=n===save.level?0:n;uiBonusHint=null;render();setView(uiNextApp(active()));line('Selected operation: '+missions[n-1].title,'info');return true;
+ revisit=n===save.level?0:n;uiBonusHint=null;egShowBrief(false);render();setView(uiNextApp(active()));line('Selected operation: '+missions[n-1].title,'info');return true;
 }
 function uiQuestStatus(m){return save.completed.includes(m.level)?'Complete':m.level>save.level?'Locked':'Available';}
 function uiRenderMission(){
@@ -214,7 +214,7 @@ function uiRenderAll(){
   quote?.fee,quote?.rental,quote?.p.rentalAccepted],uiRenderMission);
  p7Refresh('home',[save,save.finance,r.mode,r.market,save.cash,save.day,save.level,
   save.completed.join(','),save.won,save.rep,operatorAlias,fQuoteSummary()?.net],uiRenderHome);
- uiStudioState();fMissionContext();c7RelayRender();c8FilmSelect();obRender();
+ uiStudioState();fMissionContext();c7RelayRender();c8FilmSelect();obRender();egRefresh();
  }
 function uiRenderDock(){
  const dock=$('osDock');dock.replaceChildren();
@@ -347,7 +347,7 @@ function uiToast(title,message,type='mission'){
 function uiResetPresentation(){
  if(acdBusy)acdStop('Runtime reset');p9Reset();
  coachReset();
- p7ViewKeys.clear();$('c8ChapterSelect')._p7Unlocked=undefined;
+ p7ViewKeys.clear();egReset();$('c8ChapterSelect')._p7Unlocked=undefined;
  c8ResetUI();c7RelayReset();fRecoverySelected='';fRecoveryMessage='';fBankMessage='';fFinanceMessage='';rcResetAll();$('finRepayAmount').value='';netReset();
  uiChapter='active';uiDocked='desktop';uiBonusHint=null;uiNotices=[];uiUnread=0;uiRenderNotices();
 }
@@ -388,7 +388,7 @@ function uiStoryClose(restore=true){
  uiStoryReturn=null;if(restore)c7RelayRender(true);obFinishIntro(restore);
 }
 function uiInit(){
- c8InitLibrary();c8AutocompleteInit();c8FilmInit();c7RelayInit();c7StoryInit();fInitUI();obInit();
+ c8InitLibrary();c8AutocompleteInit();c8FilmInit();c7RelayInit();c7StoryInit();fInitUI();obInit();egInit();
  rcInit();
  netInit();
  uiApplyPrefs();uiMarkNav(save.currentView);

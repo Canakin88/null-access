@@ -1,0 +1,12 @@
+PASS Every campaign quest has distinct investigative context and five chapters have deductions
+PASS Caseboard opens from desktop; uncompleted and future evidence remains hidden
+PASS Locked chapters cannot disclose evidence or submit deductions
+PASS Main mission completion, not preview or commands alone, reveals verified evidence
+PASS Earlier unfinished bonus can be opened with its clue; actual terminal validation pays exactly once
+PASS Claimed and available filters reflect saved bonus state without exposing future contracts
+PASS Chapter deduction unlocks after all four real quests; retry and success do not touch save, time or cash
+PASS Milestones reflect genuine completed missions; next deduction remains locked
+PASS Reload preserves evidence and claimed bonuses; optional practice resets safely
+PASS Mobile-mode DOM supports caseboard navigation with responsive grid styles
+PASS Caseboard exposes accessible button state, progress labels, and feedback
+11 mission engagement scenarios passed.
