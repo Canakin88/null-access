@@ -1,0 +1,18 @@
+.m1-install-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px 14px;margin:12px 0}
+.m1-install-card h3{margin:0 0 4px;padding:0;border:0;font-size:1rem;color:var(--text)}
+.m1-install-card p{margin:0;font-size:.88rem;color:var(--muted)}
+.m1-install-card button,.m1-dialog button{min-height:44px}
+.m1-dialog{width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto}
+.m1-dialog p{line-height:1.5;overflow-wrap:anywhere}
+.m1-status{display:grid;grid-template-columns:minmax(90px,.75fr) minmax(0,1fr);gap:8px 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.9rem}
+.m1-status dt{color:var(--muted)}.m1-status dd{margin:0;overflow-wrap:anywhere;color:var(--text);font-weight:600}
+.m1-actions{display:flex;flex-wrap:wrap;gap:8px}
+.m1-dialog #m1StorageStatus{min-height:1.2rem;color:var(--cyan);font-size:.85rem}
+.m1-dialog [hidden]{display:none!important}
+@media(max-width:850px),(pointer:coarse) and (max-width:1100px){
+ .shell{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+ .m1-install-card button{width:100%}
+ .m1-actions button{flex:1 1 180px}
+}
+@media(max-height:500px) and (pointer:coarse){.m1-dialog{max-height:calc(100dvh - 14px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
