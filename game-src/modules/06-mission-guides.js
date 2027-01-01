@@ -55,6 +55,36 @@ const c4Intel=[
 ].map(([skill,brief,hints],i)=>({skill,brief,hints:hints||['Read the fictional case file in Terminal using cat /home/rookie/case'+(i+1)+'.txt.','Search the file for its evidence marker using grep with the observed text.','Use submit with the marker from the file.']}));
 function c4Dossier(m){const d=c4Intel[m.level-1],ch=c4Chapters[Math.ceil(m.level/4)-1];return '<div class="rc-dossier"><strong>'+escapeText(ch.sender)+'</strong><p>'+escapeText(d.brief)+'</p><p class="dim">Skill focus: '+escapeText(d.skill)+' · '+(['Guided','Foundational','Analyst','Advanced','Expert'][Math.ceil(m.level/4)-1])+'</p></div>';}
 function c4Hints(m){return isEvidenceMission(m)?evidenceHints(m):coachSpecs[m.level]?.hints||c4Intel[m.level-1].hints;}
+// 0.8A: every hint belongs to a specific incomplete objective. Session-only
+// cursor avoids interpreting legacy mission-wide hint counts as step progress.
+const uxHintCursors=new WeakMap();
+const uxBasicHints={
+ 1:[['Find out which directory your shell is currently in.','Use pwd (print working directory).'],['Inspect the visible files in the current directory.','Use ls to list workspace files.'],['Read the contents of the welcome note, not just its name.','Use cat welcome.txt.']],
+ 2:[['Inspect the supplied log before filtering it.','Run cat /var/log/access.log.'],['Look for failed login rows, then compare usernames.','grep prints matching lines; supply the literal word failed and the log path.','Run grep failed /var/log/access.log.'],['Identify the username repeated in the failed rows.','Type submit followed by only that username, without the login= label or full row.']],
+ 3:[['Discover the services on the provided fictional training host.','Use scan training-node.'],['Connect to the mock node you just inspected.','Use connect training-node.'],['Read the connected mock node’s banner.','Use cat /etc/banner.txt.']],
+ 4:[['Inspect the supplied demo configuration with your analysis tool.','Use analyze app.conf.'],['Find the key label in the configuration, not a secret value.','Use grep with key_label and app.conf.'],['Submit the label you observed, without its key name or equals sign.','Type submit followed by the recovered label.']],
+ 5:[['Read the incident report to identify the affected fictional host.','Use cat incident.txt.'],['Isolate only the mock node named in the report.','Type isolate followed by the node identifier you read.'],['Close the case using the incident identifier in the report.','Type submit followed by the incident identifier.']],
+ 6:[['Inspect the users table and its column names.','Run sql SELECT * FROM users.'],['Filter the table to rows whose status is failed.',"Use sql SELECT * FROM users WHERE status = 'failed'."],['Identify the account whose account_state is locked, not merely a failed login.',"Use sql SELECT * FROM users WHERE account_state = 'locked'."]],
+ 7:[['Use the supplied summary script to count failed events.','Run python summarize_logs.py; you can inspect its source in Code Studio.'],['Use the detailed report to identify the account with the highest count.','Run python top_account.py.']],
+ 8:[['Inspect the transactions table before filtering.','Run sql SELECT * FROM transactions.'],['Find individual payments meeting both conditions: flagged and amount above 1000.',"Combine WHERE flagged = 'yes' AND amount > 1000 in a query against transactions."]],
+ 9:[['Use the supplied training risk model to calculate the score.','Run python risk_score.py.'],['Inspect the breakdown explaining how the risk score was calculated.','Run python explain_risk.py.']],
+ 10:[['Query the users table for the locked account.',"Use sql SELECT * FROM users WHERE account_state = 'locked'."],['Run the supplied correlation script to connect the fictional evidence.','Use python correlate_case.py.'],['Use the case identifier in the report, not the account name.','Type submit followed by the recovered case identifier.']]
+};
+function uxHintPlan(m,step){
+ if(uxBasicHints[m.level])return uxBasicHints[m.level][step]||[];
+ if(isEvidenceMission(m)){const h=evidenceHints(m);return step===0?[h[0]]:step===1?h.slice(1,5):[h[5]];}
+ if(m.lang&&coachSpecs[m.level]){
+  if(step===0)return ['Part 1: read the current case file in Terminal.','Use cat '+m.path+'.'];
+  if(step===1)return ['Part 2: '+coachSpecs[m.level].goal,...coachSpecs[m.level].hints.slice(1)];
+  return ['Part 3: submit the visible result after the code passes every required validation dataset.','Return to Terminal and type submit followed by the verified result only.'];
+ }
+ return [uiObjectiveLabel(m,m.steps[step])];
+}
+function uxHintCurrent(m,flags){const step=m.steps.findIndex(x=>!x.test(flags)),cursor=uxHintCursors.get(flags);return cursor?.step===step?cursor:null;}
+function uxHintReveal(m,flags,step){
+ const plan=uxHintPlan(m,step),prior=uxHintCurrent(m,flags),count=Math.min(plan.length,(prior?.count||0)+1);
+ const hint={step,count,total:plan.length,text:plan[count-1]};uxHintCursors.set(flags,hint);return hint;
+}
 function c4Story(n){return n>=1&&n<=5?'\n\n'+c4Chapters[n-1].story+' '+c4Chapters[n-1].goal:n===0?'\n\nYour equipment, cash and solvency determine whether you can keep the investigation alive. All targets and records are fictional.':n===6?'\n\nReview the financial report and the trail you verified. Every mission contributed to the final dossier.':'';}
 function c4MapRender(){
  const id=netSelected||Math.ceil(save.level/4),st=netChapterState(id),ch=c4Chapters[id-1];
@@ -184,12 +214,20 @@ function fRenderFinance(){
  $('finMessage').textContent=fFinanceMessage;
  fRenderRecovery();fRenderBank();rcRefresh();
 }
+function uxRewardText(m){
+ const q=fQuoteSummary(m.level);
+ return save.completed.includes(m.level)?'Core reward received':q?fMoney(q.net)+' net reward':fMoney(FC(m.pay))+' gross reward';
+}
+function uxRewardBreakdown(m){
+ const q=fQuoteSummary(m.level);
+ return save.completed.includes(m.level)?'Completed mission · no repeated core reward.':q?'Gross '+fMoney(FC(m.pay))+' · fee '+fMoney(q.fee)+' · rental '+fMoney(q.rental)+' · net '+fMoney(q.net)+' (before weekly bills / debt).':'Gross reward shown; fees and rental are calculated when this quest becomes active.';
+}
 function fMissionContext(){
- const m=active(),q=fQuoteSummary(m.level),bill=fNextBill();
+ const m=active(),bill=fNextBill();
  $('uiContextNextBill').textContent='Day '+bill.day+' · '+fMoney(bill.amount);
- $('uiContextReward').textContent=q?fMoney(q.net)+' net':fMoney(FC(m.pay))+' gross';
+ $('uiContextReward').textContent=uxRewardText(m);
  $('uiHomeExpense').textContent=fMoney(bill.amount);$('uiHomeExpenseDate').textContent='Day '+bill.day;
- $('finContext').textContent=q?'Gross '+fMoney(FC(m.pay))+' · fee '+fMoney(q.fee)+' · rental '+fMoney(q.rental)+' · net '+fMoney(q.net):'Completed mission · no repeated core reward.';
+ $('finContext').textContent=uxRewardBreakdown(m);
  $('finHudStatus').textContent=fStage().status==='current'?'':fStage().status.toUpperCase()+' · '+fMoney(B.arrears(fCash()))+' overdue';
  $('finHudStatus').hidden=fStage().status==='current';
 }

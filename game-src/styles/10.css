@@ -11,3 +11,28 @@
 
 body[data-p10-hidden=true] .ticker-track,body[data-p10-hidden=true] .net-scan,body[data-p10-hidden=true] .net-node::before,body[data-p10-hidden=true] .data-rain *,
 body[data-p10-story=true] .ticker-track,body[data-p10-story=true] .net-scan,body[data-p10-story=true] .net-node::before,body[data-p10-story=true] .data-rain *{animation-play-state:paused!important}
+
+/* 0.8A UX foundation: a dedicated flow rail, never a fixed overlay. */
+.ux-signal-rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px;margin:12px 0 0;min-width:0}
+.ux-signal-rail:has(.toast-stack:empty){grid-template-columns:minmax(0,1fr)}
+.ux-signal-rail .c7-relay,.ux-signal-rail .c7-relay[data-collapsed="true"]{position:relative;inset:auto;z-index:auto;width:100%;max-width:none;max-height:none;overflow:visible;box-shadow:none;padding:9px 12px}
+.ux-signal-rail .c7-relay[data-collapsed="true"] #c7RelayMini{max-height:none;overflow:visible}
+.ux-signal-rail .c7-relay-summary{min-width:0}
+.ux-signal-rail .toast-stack{position:relative;inset:auto;z-index:auto;width:auto;max-width:none;display:grid;gap:6px;pointer-events:none;min-width:0}
+.ux-signal-rail .toast-stack:empty{display:none}
+.ux-signal-rail .toast{margin:0;padding:9px 12px;overflow-wrap:anywhere}
+.ux-signal-rail .toast div{display:block;line-height:1.4}
+#uxHomeQuote{font-size:.79em;margin:8px 0 0;line-height:1.45}
+#uxResume{min-height:44px;white-space:nowrap;color:var(--green);border-color:var(--green);font-size:.82em}
+@media(max-width:850px),(pointer:coarse) and (max-width:1100px){
+ .ux-signal-rail{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ .ux-signal-rail .c7-relay,.ux-signal-rail .c7-relay[data-collapsed="true"]{width:100%;padding:7px 8px}
+ .ux-signal-rail .toast-stack{width:100%}
+ .ux-signal-rail .toast-stack .toast:not(:last-child){display:none}
+ .ux-signal-rail .toast-stack .toast.notice-settlement{display:block}
+ .ux-signal-rail .toast div{display:block;font-size:.78em}
+ .shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .header-actions #uxResume{font-size:.72em;padding:6px 8px}
+ .ux-signal-rail .c7-portrait{width:52px}
+}
+@media(max-width:360px){.header-actions{gap:3px}.header-actions #uxResume{font-size:.68em;padding:5px}.ux-signal-rail .c7-portrait{width:44px}}

@@ -177,7 +177,7 @@ function c7RelayState(){
  }
  return {key:'q'+m.level+'-'+index+'-'+c7IsGuided(),title:'Quest '+m.level+' · '+m.name,progress:status+' · Step '+(index+1),mini:m.level===2&&index===1?'Filter repeated failed logins':label,next,action};
 }
-function c7RelayCollapsed(){return c7Prefs.collapsed===null?!!osMobile.matches:c7Prefs.collapsed;}
+function c7RelayCollapsed(){return c7Prefs.collapsed===null?true:c7Prefs.collapsed;}
 function c7RelayRender(forceVoice=false){
  const v=c7RelayState(),changed=v.key!==c7RelayKey;
  const box=$('c7Relay');box.dataset.collapsed=String(c7RelayCollapsed());

@@ -143,7 +143,7 @@ function evidenceSubmitFeedback(m,s,arg){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  $('p7ExportTerminal').onclick=p7TerminalExport;
-function printWelcome(){line('NULL//ACCESS terminal v0.7N DEV','info');line('Simulated shell ready. No real network access is available.','dim');line('Type help to view commands, or begin with pwd.','dim');line('');announceMission();}
+function printWelcome(){line('NULL//ACCESS terminal v0.8A DEV','info');line('Simulated shell ready. No real network access is available.','dim');line('Type help to view commands, or begin with pwd.','dim');line('');announceMission();}
 function announceMission(){const m=active();toast('NEW OPERATION // LEVEL '+String(m.level).padStart(2,'0'),m.title+' — '+m.desc,'mission');if(!save.bonuses.includes(m.level))toast('BONUS OBJECTIVE AVAILABLE',m.bonusTitle+' · Earn an extra $'+m.bonus,'bonus');line('NEW OPERATION // LEVEL '+String(m.level).padStart(2,'0')+': '+m.title,'info');line(m.desc,'dim');if(m.brief)line('BRIEFING // '+m.brief,'dim');line('HINT AVAILABLE: type hint for a graduated clue; repeat it for a more direct hint.','warn');m.steps.forEach((x,i)=>line('['+(x.test(save.states[m.level]||{})?'✓':' ')+'] '+(i+1)+'. '+uiObjectiveLabel(m,x)));line('BONUS: '+m.bonusTitle+' (+$'+m.bonus+')','warn');line('');}
 function toast(title,message,type='mission'){uiToast(title,message,type)}
 function currentSteps(){return active().steps}
@@ -196,7 +196,18 @@ uiRenderAll();persist();}
 function finishCheck(){fFinish()}
 function claimContract(id){return fClaim(id)}
 function buy(id){return fBuy(id)}
-function hint(){const m=active(),s=state(),n=m.steps.findIndex(x=>!x.test(s));if(n<0){const hintText=m.bonusHint;uiBonusHint={level:m.level,text:hintText};line('BONUS HINT // '+hintText,'warn');$('quickHint').textContent=hintText;toast('BONUS INTEL',hintText,'bonus');return}const hints=c4Hints(m),idx=evidenceHintIndex(m,n,s.hintIndex||0);const hintText=hints[Math.min(idx,hints.length-1)];s.hintIndex=idx+1;line('HINT '+Math.min(idx+1,hints.length)+'/'+hints.length+' // '+hintText,'warn');$('quickHint').textContent=hintText;if(idx>=hints.length-1)toast('DIRECTIVE UNLOCKED',hintText,'bonus');persist()}
+function hint(){
+ const m=active(),s=state(),n=m.steps.findIndex(x=>!x.test(s));
+ if(n<0){
+  const hintText=save.bonuses.includes(m.level)?'All objectives and the bonus are complete. Return to the active mission.':m.bonusHint;
+  uiBonusHint={level:m.level,text:hintText};line('BONUS HINT // '+hintText,'warn');$('quickHint').textContent=hintText;return;
+ }
+ uiBonusHint=null;
+ const h=uxHintReveal(m,s,n);s.hintIndex=Math.min(1e6,(s.hintIndex||0)+1);
+ line('STEP '+(n+1)+' · HINT '+h.count+'/'+h.total+' // '+h.text,'warn');
+ // Existing callers update the task board; the terminal command batches its render.
+ $('quickHint').textContent=h.text;persist();
+}
 function run(raw){
   p7CommandDepth++;
   try{return p7RunCommand(raw);}

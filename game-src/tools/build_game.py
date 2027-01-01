@@ -3,7 +3,7 @@ Only Python standard library is needed for regular builds."""
 from pathlib import Path
 import re,json,hashlib,base64,shutil,gzip
 src=Path(__file__).resolve().parents[1];root=src.parent
-version='0.7N';web=root/'web'/version;assets=web/'assets';assets.mkdir(parents=True,exist_ok=True)
+version='0.8A';web=root/'web'/version;assets=web/'assets';assets.mkdir(parents=True,exist_ok=True)
 def compact(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
 def hashname(name,raw):p=Path(name);return f'{p.stem}.{hashlib.sha256(raw).hexdigest()[:12]}{p.suffix}'
 def write_hashed(name,raw):
@@ -61,7 +61,7 @@ s=shell
 for i,css in enumerate(styles):s=exactly(s,f'<!-- @STYLE:{i:02d}@ -->',tags[i]+css+'</style>')
 s=exactly(s,'<!-- @CORE@ -->','<script>'+standalone+'</script>')
 s=exactly(s,'<!-- @ACCOUNT@ -->','<script>'+account+'</script>')
-out=root/'NULL_ACCESS_Build_0_7N.html';out.write_text(s)
+out=root/('NULL_ACCESS_Build_'+version.replace('.','_')+'.html');out.write_text(s)
 
 # Static web edition: immutable hashed CSS/JS/video, scripts deferred in original order.
 bundle=core(True,urls)
@@ -91,7 +91,7 @@ for f in assets.iterdir():
 def size(path):raw=path.read_bytes();return {'bytes':len(raw),'gzipBytes':len(gzip.compress(raw,mtime=0))}
 initial=[web/f for f in files]
 metrics={'standalone':size(out),'webHTML':size(web/'index.html'),'webInitialShell':{'bytes':sum(size(f)['bytes'] for f in initial),'gzipBytes':sum(size(f)['gzipBytes'] for f in initial)},'lazyVideos':{k:size(web/v) for k,v in urls.items()},'baseline':size(root/'NULL_ACCESS_Build_0_7L.html'),'stage4':size(root/'NULL_ACCESS_Build_0_7M.html') if (root/'NULL_ACCESS_Build_0_7M.html').exists() else None}
-(root/'performance/stage5').mkdir(parents=True,exist_ok=True)
-(root/'performance/stage5/size-results.json').write_text(json.dumps(metrics,indent=2)+'\n')
+(root/'ux/0.8A').mkdir(parents=True,exist_ok=True)
+(root/'ux/0.8A/size-results.json').write_text(json.dumps(metrics,indent=2)+'\n')
 print('Generated',out.name,web.relative_to(root),'cache version',version+'-'+sha)
 print(json.dumps(metrics,indent=2))

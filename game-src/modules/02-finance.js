@@ -95,6 +95,7 @@ function fFinish(){
  if(taskDone(m)&&!save.completed.includes(m.level)&&m.level===fCash().completed+1){
   const info=fQuoteSummary(m.level);if(!info)return;
   if(info.r.length&&!info.p.rentalAccepted&&!fAcceptRental()){line('Settlement paused. Accept the rental in Finance or purchase the missing tools; your objectives are retained.','warn');render();return}
+  const cashBefore=fCash().cash,ledgerBefore=fCash().ledger.length;
   const next=fClone(save.finance),result=fQuestTransition(next,m.level,info.p,earnedBonus);
   // A mission can be interrupted before its reward by a third unpaid closing.
   if(result.bankrupt&&!result.completed&&!confirm('Forecast: bankruptcy occurs before this mission pays. Proceed anyway? Choose Cancel to seek recovery.')){render();return}
@@ -102,7 +103,12 @@ function fFinish(){
    D.checkpoint(next);fApply(next);save.completed.push(m.level);save.rep+=m.pay;save.history.push({level:m.level,amount:m.pay});
    if(earnedBonus){save.bonuses.push(m.level);save.rep+=Math.floor(m.bonus/2);save.history.push({level:m.level,amount:m.bonus})}
    save.level=Math.min(20,m.level+1);save.finQuote=null;
-   line('MISSION COMPLETE: '+m.title+' · gross '+fMoney(FC(m.pay))+' · mission fees and rental '+fMoney(info.fee+info.rental),'info');toast('MISSION COMPLETE',m.title+' · net '+fMoney(info.net),'mission');
+   line('MISSION COMPLETE: '+m.title+' · gross '+fMoney(FC(m.pay))+' · mission fees and rental '+fMoney(info.fee+info.rental)+' · contract net '+fMoney(info.net),'info');
+   const rows=fCash().ledger.slice(ledgerBefore),movement=fCash().cash-cashBefore;
+   const signed=n=>(n<0?'−':'+')+fMoney(Math.abs(n)),other=rows.filter(x=>!['quest-reward','mission-fee','rental','bonus'].includes(x.type));
+   for(const row of other)line('SETTLEMENT · Day '+row.day+' · '+row.type.replaceAll('-',' ')+' '+signed(row.delta),row.delta<0?'warn':'info');
+   const summary='Wallet '+fMoney(cashBefore)+' → '+fMoney(fCash().cash)+' ('+signed(movement)+')'+(other.length?' · includes '+other.map(x=>x.type.replaceAll('-',' ')+' '+signed(x.delta)).join(', '):'');
+   line(summary,movement<0?'warn':'info');toast('MISSION COMPLETE',m.title+' · '+summary,'settlement');
    if(earnedBonus)toast('BONUS OBJECTIVE COMPLETE',m.bonusTitle+' · +$'+m.bonus,'bonus');
    fCapture();if(m.level<20){if(m.level%4===0)showStory(m.level/4+1);announceMission()}else line('All core operations complete. Review the detective fund and outstanding obligations.','warn');
   }else{fApply(next);line('Mission interrupted before settlement. No reward was earned.','warn')}

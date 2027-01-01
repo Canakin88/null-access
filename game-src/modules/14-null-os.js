@@ -36,9 +36,10 @@ function uiBonus(m){
  return '<div class="ui-bonus'+(earned?' is-earned':'')+'"><strong>'+ (earned?'Bonus completed':'Optional bonus')+' · '+uiMoney(m.bonus)+'</strong><br>'+escapeText(m.bonusTitle)+'</div>';
 }
 function uiHintText(m){
- if(uiBonusHint?.level===m.level)return uiBonusHint.text;
- const idx=save.states[m.level]?.hintIndex||0,h=c4Hints(m);
- return idx>0?h[Math.min(idx-1,h.length-1)]:'Request a hint when you need one. Hints do not cost money or time.';
+ const flags=save.states[m.level]||{},step=m.steps.findIndex(x=>!x.test(flags));
+ if(step<0&&uiBonusHint?.level===m.level)return uiBonusHint.text;
+ const h=uxHintCurrent(m,flags);
+ return h?.text||'Request a hint for the current objective. Hints do not cost money or time.';
 }
 function uiNextApp(m){
  if(rcId)rcClose();
@@ -63,15 +64,16 @@ function uiRenderMission(){
  $('uiContextProgress').setAttribute('aria-valuenow',String(done));$('uiContextProgress').setAttribute('aria-valuemax',String(m.steps.length));
  uiSetMarkup('uiContextObjectives',uiObjectives(m));
  uiSetMarkup('uiContextBonus',uiBonus(m));
- $('uiContextReward').textContent=uiMoney(m.pay);
+ $('uiContextReward').textContent=uxRewardText(m);
+ $('finContext').textContent=uxRewardBreakdown(m);
  $('uiContextNextBill').textContent='Day '+fNextBill().day+' · '+fMoney(fNextBill().amount);
  $('uiTerminalMission').textContent='Quest '+m.level+' · '+m.name+' · '+done+'/'+m.steps.length+' objectives';
  const title=completed&&bonus?'Review completed operation':completed?'Revisit unfinished bonus':'Continue operation';
- const detail='<article class="ui-mission"><div class="ui-mission-heading"><span class="ui-kicker">Chapter '+Math.ceil(m.level/4)+' · Quest '+m.level+' of 20</span><span class="tag '+(completed?'ui-ok':'ui-live')+'">'+status+'</span></div><h3>'+escapeText(m.title)+'</h3><p class="brief">'+escapeText(m.brief||m.desc)+'</p>'+c4Dossier(m)+'<div class="ui-grid"><div class="ui-metric money"><small>Core reward</small><b>'+uiMoney(m.pay)+'</b></div><div class="ui-metric"><small>Virtual duration</small><b>'+uiDayDuration(m.level)+' days</b></div><div class="ui-metric"><small>Objectives</small><b>'+done+'/'+m.steps.length+'</b></div></div>'+(fQuoteSummary(m.level)?'<p class="fin-status" >Settlement: '+fMoney(fQuoteSummary(m.level).net)+' net after '+fMoney(fQuoteSummary(m.level).fee+fQuoteSummary(m.level).rental)+' fees/rental. <button data-ui-mission="finance">Review quote</button></p>':'')+'<ol class="ui-objectives">'+uiObjectives(m)+'</ol>'+uiBonus(m)+'<div class="ui-row"><button type="button" class="ui-action" data-ui-mission="continue">'+title+'</button><button type="button" data-ui-mission="hint">Reveal hint</button>'+(revisit?'<button type="button" data-ui-mission="current">Return to current mission</button>':'')+'</div><div class="ui-hint">'+escapeText(uiHintText(m))+'</div></article>';
+ const detail='<article class="ui-mission"><div class="ui-mission-heading"><span class="ui-kicker">Chapter '+Math.ceil(m.level/4)+' · Quest '+m.level+' of 20</span><span class="tag '+(completed?'ui-ok':'ui-live')+'">'+status+'</span></div><h3>'+escapeText(m.title)+'</h3><p class="brief">'+escapeText(m.brief||m.desc)+'</p>'+c4Dossier(m)+'<div class="ui-grid"><div class="ui-metric money"><small>Contract settlement</small><b>'+uxRewardText(m)+'</b></div><div class="ui-metric"><small>Virtual duration</small><b>'+uiDayDuration(m.level)+' days</b></div><div class="ui-metric"><small>Objectives</small><b>'+done+'/'+m.steps.length+'</b></div></div>'+(fQuoteSummary(m.level)?'<p class="fin-status" >Settlement: '+fMoney(fQuoteSummary(m.level).net)+' net after '+fMoney(fQuoteSummary(m.level).fee+fQuoteSummary(m.level).rental)+' fees/rental. <button data-ui-mission="finance">Review quote</button></p>':'')+'<ol class="ui-objectives">'+uiObjectives(m)+'</ol>'+uiBonus(m)+'<div class="ui-row"><button type="button" class="ui-action" data-ui-mission="continue">'+title+'</button><button type="button" data-ui-mission="hint">Reveal hint</button>'+(revisit?'<button type="button" data-ui-mission="current">Return to current mission</button>':'')+'</div><div class="ui-hint">'+escapeText(uiHintText(m))+'</div></article>';
  if(uiSetMarkup('taskBoard',detail))$('taskBoard').querySelectorAll('[data-ui-mission]').forEach(x=>{x.onclick=()=>{if(x.dataset.uiMission==='finance'){setView('campaign');return;}if(x.dataset.uiMission==='current'){uiOpenCurrent();return;}if(x.dataset.uiMission==='hint'){hint();uiRenderMission();$('taskBoard').querySelector('[data-ui-mission=hint]')?.focus();return;}setView(uiNextApp(active()));}});
  const chapter=uiChapter==='active'?Math.ceil(m.level/4):Number(uiChapter);
  const visible=missions.filter(x=>Math.ceil(x.level/4)===chapter);
- const list=visible.map(x=>{const stat=uiQuestStatus(x),locked=stat==='Locked',chosen=x.level===m.level,b=save.bonuses.includes(x.level);return '<button type="button" class="ui-quest '+(chosen?'selected':'')+'" data-level="'+x.level+'" '+(locked?'disabled':'')+' '+(chosen?'aria-current="true"':'')+'><span class="ui-quest-top"><span>'+String(x.level).padStart(2,'0')+' · '+escapeText(x.name)+'</span><span class="tag '+(stat==='Complete'?'ui-ok':stat==='Available'?'ui-live':'')+'">'+stat+'</span></span><small>'+uiMoney(x.pay)+' · '+x.steps.length+' objectives'+(stat==='Complete'?(b?' · Bonus complete':' · Bonus available'):'')+'</small></button>';}).join('');
+ const list=visible.map(x=>{const stat=uiQuestStatus(x),locked=stat==='Locked',chosen=x.level===m.level,b=save.bonuses.includes(x.level);return '<button type="button" class="ui-quest '+(chosen?'selected':'')+'" data-level="'+x.level+'" '+(locked?'disabled':'')+' '+(chosen?'aria-current="true"':'')+'><span class="ui-quest-top"><span>'+String(x.level).padStart(2,'0')+' · '+escapeText(x.name)+'</span><span class="tag '+(stat==='Complete'?'ui-ok':stat==='Available'?'ui-live':'')+'">'+stat+'</span></span><small>'+(save.completed.includes(x.level)?'Reward received':x.level===save.level?uxRewardText(x):uiMoney(x.pay)+' gross')+' · '+x.steps.length+' objectives'+(stat==='Complete'?(b?' · Bonus complete':' · Bonus available'):'')+'</small></button>';}).join('');
  if(uiSetMarkup('levelList',list))$('levelList').querySelectorAll('[data-level]').forEach(el=>{el.onclick=()=>uiSelectMission(Number(el.dataset.level));});
  $('uiChapterLabel').textContent='Chapter '+chapter+' · '+visible.filter(x=>save.completed.includes(x.level)).length+' / '+visible.length+' complete';
  $('uiChapterSelect').value=uiChapter;
@@ -191,7 +193,8 @@ function uiRenderHome(){
  $('uiHomeTitle').textContent=save.won?'GHOST investigation complete':finished?'Finish the GHOST investigation':m.title;
  $('uiHomeDesc').textContent=finished?'Review the evidence, remaining bonuses and detective hiring requirements.':m.desc;
  $('uiResumeMission').textContent=fStage().status==='bankrupt'?'Review bankruptcy':finished?'Open investigation':'Continue mission';
- $('uiHomeReward').textContent=finished?'$40,000 target':uiMoney(m.pay)+' reward';
+ $('uiHomeReward').textContent=finished?'$40,000 target':uxRewardText(m);
+ $('uxHomeQuote').textContent=finished?'':uxRewardBreakdown(m);
  $('uiHomeCash').textContent=uiMoney(save.cash);
  $('uiHomeQuest').textContent=save.completed.length+' / 20';
  $('uiHomeExpense').textContent=fMoney(fNextBill().amount);
@@ -210,7 +213,7 @@ function uiRenderAll(){
   m.level,save.level,save.completed.join(','),save.bonuses.join(','),JSON.stringify(save.states[m.level]||{}),
   quote?.fee,quote?.rental,quote?.p.rentalAccepted],uiRenderMission);
  p7Refresh('home',[save,save.finance,r.mode,r.market,save.cash,save.day,save.level,
-  save.completed.join(','),save.won,save.rep,operatorAlias],uiRenderHome);
+  save.completed.join(','),save.won,save.rep,operatorAlias,fQuoteSummary()?.net],uiRenderHome);
  uiStudioState();fMissionContext();c7RelayRender();c8FilmSelect();
  }
 function uiRenderDock(){
@@ -333,9 +336,12 @@ function uiToast(title,message,type='mission'){
  const stack=$('toastStack');if(!stack)return;
  uiNotices.push({title,message,type,day:save.day});if(uiNotices.length>30)uiNotices.shift();
  uiUnread=Math.min(99,uiUnread+1);uiRenderNotices();
- const el=document.createElement('div');el.className='toast '+(type==='bonus'?'bonus':'');
+ // Keep an actual settlement visible while the next operation and bonus
+ // arrive in the same synchronous command. The bell retains every message.
+ if(type==='settlement')for(const previous of [...stack.children])if(previous.dataset.noticeType==='settlement')previous.remove();
+ const el=document.createElement('div');el.className='toast '+(type==='bonus'?'bonus':type==='settlement'?'notice-settlement':'');el.dataset.noticeType=type;
  const strong=document.createElement('strong');strong.textContent=title;const body=document.createElement('div');body.textContent=message;el.append(strong,body);stack.append(el);
- while(stack.children.length>2){const first=stack.firstElementChild;if(!first)break;first.remove();}
+ while(stack.children.length>2){const first=[...stack.children].find(x=>x.dataset.noticeType!=='settlement')||stack.firstElementChild;if(!first)break;const length=stack.children.length;first.remove();if(stack.children.length===length)break;}
  setTimeout(()=>el.remove(),6100);
 }
 function uiResetPresentation(){
@@ -386,7 +392,7 @@ function uiInit(){
  rcInit();
  netInit();
  uiApplyPrefs();uiMarkNav(save.currentView);
- $('uiResumeMission').onclick=uiOpenCurrent;
+ $('uiResumeMission').onclick=uiOpenCurrent;$('uxResume').onclick=uiOpenCurrent;
  $('uiAppSearch').oninput=e=>uiRenderApps(e.target.value);
  $('uiAppsClose').onclick=()=>uiCloseDialog('uiAppsDialog');
  $('uiNoticeClose').onclick=()=>uiCloseDialog('uiNoticeDialog');
