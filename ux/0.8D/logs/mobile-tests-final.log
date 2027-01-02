@@ -1,0 +1,32 @@
+PASS all 15 retained gameplay/account/CSS/icon/movie/audio files byte-identical to 0.8D
+PASS mobile panel and settings accessible; unique IDs
+PASS original core/account boot order preserved, one install controller
+PASS stable scoped manifest, portrait/landscape allowed, verified PNG icons
+PASS asset fingerprints match actual content
+PASS verified 13-file precache including four audio assets, no film downloads on installation
+PASS status distinguishes shell and film readiness
+PASS activation cleans only same-scope cache
+PASS online navigation preserves the original URL and credentials
+PASS authorization failure does not get replaced by cached game
+PASS network failure falls back to verified shell
+PASS cached core and all four original audio assets available offline
+PASS one chapter caches lazily
+PASS downloaded chapter usable offline
+PASS offline media download reports partial cache honestly
+PASS incorrect MP4 response refused by SHA-256, other films preserved
+PASS retry fills missing media only; complete download is idempotent
+PASS all six downloaded films accessible offline
+PASS cross-scope, auth/CDN, query, POST and Range bypass caching; external client cannot command cache
+PASS bad shell precache fails without partial installed release
+PASS missing cache gives readable offline fallback
+PASS identical build works at alternative nested private path
+PASS registers only scoped mobile service worker
+PASS opening panel confirms storage, no automatic media fetch
+PASS native install prompt appears only when available and runs on click
+PASS installed event shows app mode and hides prompt
+PASS explicit media download updates film count and avoids duplicate requests
+PASS settings entry uses same dialog and returns keyboard focus
+PASS iOS standalone mode recognized
+PASS offline status and disabled unavailable download
+PASS unsupported service worker keeps manual install instructions and online play
+31 mobile Stage 1 scenarios passed.

@@ -1,0 +1,4 @@
+83af0bdc5e59a00f970cc7faa2599dc213a5c35c279d0365d46523d080fece99  game-src/media/ambient.mp3
+125e1fc3e3bd21c0aae82559a266cff758f8f840c6940b6e6ec0cc0df4e08596  game-src/media/confirm.mp3
+dc269372efce316e9d50354d9aeee2fe5e5fc759472225a12469d063dd032c57  game-src/media/message.mp3
+9ebb1a71091637e6d8a6ea48ca597938c8c516bcf186d6333085d38c13fbaae2  game-src/media/unlock.mp3

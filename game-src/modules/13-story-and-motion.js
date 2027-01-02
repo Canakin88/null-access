@@ -127,16 +127,16 @@ let c7RelayKey='',c7RelayMessage='',c7RelayHintKey='',c7VoiceArmed=false,c7Audio
 function c7SavePrefs(){try{localStorage.setItem(C7_PREF,JSON.stringify(c7Prefs));}catch{}}
 function c7IsGuided(){return c7Prefs.guidance==='guided'||(c7Prefs.guidance==='auto'&&c7Mode()==='assisted');}
 function c7VoiceAvailable(){return !!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==='function';}
-function c7CancelVoice(owner=null){if(owner&&c7AudioOwner!==owner)return;++c7VoiceSerial;if(c7AudioOwner&&c7VoiceAvailable())try{window.speechSynthesis.cancel()}catch{}c7AudioOwner='';}
+function c7CancelVoice(owner=null){if(owner&&c7AudioOwner!==owner)return;++c7VoiceSerial;if(c7AudioOwner&&c7VoiceAvailable())try{window.speechSynthesis.cancel()}catch{}c7AudioOwner='';imSyncAudio();}
 function c7Speak(text,owner,onDone=()=>{}){
  if(!c7VoiceAvailable())return false;
  c7CancelVoice();const serial=++c7VoiceSerial;try{
   const synth=window.speechSynthesis,u=new window.SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.96;u.pitch=1;
   const voices=synth.getVoices?.()||[],voice=voices.find(v=>/^en/i.test(v.lang)&&/samantha|jenny|aria|zira|karen/i.test(v.name))||voices.find(v=>/^en-US/i.test(v.lang));
-  if(voice)u.voice=voice;c7AudioOwner=owner;
-  const finish=ok=>{if(serial!==c7VoiceSerial)return;c7AudioOwner='';onDone(ok);};
+  if(voice)u.voice=voice;c7AudioOwner=owner;imSyncAudio();
+  const finish=ok=>{if(serial!==c7VoiceSerial)return;c7AudioOwner='';imSyncAudio();onDone(ok);};
   u.onend=()=>finish(true);u.onerror=()=>finish(false);synth.speak(u);return true;
- }catch{c7AudioOwner='';return false}
+ }catch{c7AudioOwner='';imSyncAudio();return false}
 }
 const c7Commands={
  1:['pwd','ls','cat welcome.txt'],2:['cat /var/log/access.log','grep failed /var/log/access.log','submit '],

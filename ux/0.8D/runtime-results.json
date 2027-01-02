@@ -1,0 +1,24 @@
+{
+  "iterations": 10,
+  "cold": {
+    "created": 10,
+    "terminated": 10,
+    "imports": 10,
+    "sqlLoads": 10,
+    "pyLoads": 0,
+    "open": 10,
+    "closed": 0,
+    "elapsedMs": 433.0978799999998
+  },
+  "warm": {
+    "created": 1,
+    "terminated": 0,
+    "imports": 1,
+    "sqlLoads": 1,
+    "pyLoads": 0,
+    "open": 10,
+    "closed": 10,
+    "elapsedMs": 407.079757
+  },
+  "note": "Actual 0.7K and 0.7N UI + worker code through native SQLite adapter. 0.7K frees practice DB by worker termination; 0.7N calls close for every database. Timings include test-only CPython subprocess overhead; no physical WASM/network timing."
+}

@@ -1,0 +1,20 @@
+PASS New player starts muted, with no audio initialization, story dispatch or audio fetch
+PASS Mailbox and interactive RELAY reveal no unearned story dispatch
+PASS Real mission settlement creates one non-modal debrief and narrative; dismissal/chat do not change checkpoint
+PASS Field archive is based on finished quests and never reveals future dispatches
+PASS Bonus debrief uses original reward settlement without duplicate payment or repeated feedback
+PASS Reload reconstructs earned dispatch archive without replaying sound or celebration
+PASS Chapter settlement retains cinematic and shows its debrief after the existing story dialog closes
+PASS Account/checkpoint presentation reset cannot falsely celebrate existing missions
+PASS Switching operator slots removes previously earned dispatches from view
+PASS Explicit enable initializes and caches one soundtrack and three cues; player checkpoint unchanged
+PASS Repeated sync reuses audio context and buffer; rapid effects never stack
+PASS Background tab and cinematic stop music/effects; return restarts cached music without re-download
+PASS RELAY narration ducks music and suppresses interface effects until speech ends
+PASS Audio preferences persist on device, but reload requires an explicit activation for sound
+PASS Mute immediately stops soundtrack/effects without touching campaign
+PASS Audio fetch/decode failure does not block terminal, settlement or visual feedback
+PASS Autoplay policy failure is caught and visual gameplay remains available
+PASS Mobile-mode debrief navigation, accessible mute and reduced-motion styles
+PASS Standalone audio is self-contained; all four separately hashed PWA assets are included in offline cache
+19 immersion scenarios passed.

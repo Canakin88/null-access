@@ -90,8 +90,9 @@ function egRender(){
  $('egEvidenceSummary').textContent=unlocked?chapter.goal:'Complete the previous chapter to access these records.';
  uiSetMarkup('egEvidenceCards',missions.slice((egChapter-1)*4,egChapter*4).map(x=>{
    const verified=egCompleted(x.level),available=x.level<=save.level,meta=egIntel[x.level-1];
-   return '<article class="eg-record '+(verified?'eg-verified':'')+'"><span class="eg-status">'+(verified?'VERIFIED':available?'IN PROGRESS':'LOCKED')+'</span><h4>Quest '+x.level+' · '+escapeText(available||verified?x.name:'Undisclosed operation')+'</h4><p>'+escapeText(verified?meta[3]:available?'Complete the mission to reveal its finding.':'Evidence unavailable.')+'</p></article>';
+   return '<article data-eg-finding="'+x.level+'" class="eg-record '+(verified?'eg-verified':'')+'"><span class="eg-status">'+(verified?'VERIFIED':available?'IN PROGRESS':'LOCKED')+'</span><h4>Quest '+x.level+' · '+escapeText(available||verified?x.name:'Undisclosed operation')+'</h4><p>'+escapeText(verified?meta[3]:available?'Complete the mission to reveal its finding.':'Evidence unavailable.')+'</p></article>';
  }).join(''));
+ imMarkEvidence();
  const q=egDeductions[egChapter-1],selected=egAnswers.get(egChapter),ready=egChapterComplete(egChapter);
  $('egDeductionQuestion').textContent=ready?q.question:'Verify all four chapter quests to unlock an optional case deduction.';
  $('egDeductionResult').textContent=!ready||selected===undefined?'':selected===q.correct?'Correct. '+q.reason:'Not quite. Revisit the verified records and choose the conclusion they actually support.';

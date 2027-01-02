@@ -3,7 +3,7 @@ Only Python standard library is needed for regular builds."""
 from pathlib import Path
 import re,json,hashlib,base64,shutil,gzip
 src=Path(__file__).resolve().parents[1];root=src.parent
-version='0.8C';web=root/'web'/version;assets=web/'assets';assets.mkdir(parents=True,exist_ok=True)
+version='0.8D';web=root/'web'/version;assets=web/'assets';assets.mkdir(parents=True,exist_ok=True)
 def compact(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
 def hashname(name,raw):p=Path(name);return f'{p.stem}.{hashlib.sha256(raw).hexdigest()[:12]}{p.suffix}'
 def write_hashed(name,raw):
@@ -39,13 +39,14 @@ def finance():
   prefix+="{const module={exports:{}};(function(require,module){\n"+code+f"\n}})(req,module);mods['./{name}-model.cjs']=module.exports;}}\n"
  prefix+="return {economy:mods['./economy-model.cjs'],bank:mods['./bank-model.cjs'],distress:mods['./distress-model.cjs']};})();"
  return prefix
-def core(external,urls):
+def core(external,urls,audio):
  s=''.join(f.read_text() for f in sorted((src/'modules').glob('[0-1][0-9]*-*.js')))
  s=exactly(s,'/* @FINANCE_MODELS@ */',finance())
  def data(m):return compact(json.loads((src/'data'/m[1]).read_text()))
  def worker(m):return json.dumps((src/'workers'/m[1]).read_text(),ensure_ascii=False)
  s=re.sub(r'/\* @DATA:([^@]+)@ \*/',data,s);s=re.sub(r'/\* @WORKER:([^@]+)@ \*/',worker,s)
  s=exactly(s,'/* @FILMS@ */',compact(urls))
+ s=exactly(s,'/* @AUDIO@ */',compact(audio))
  s=exactly(s,'/* @EXTERNAL_FILMS@ */','true' if external else 'false')
  assert not re.search(r'/\* @[A-Z_]+',s)
  return s
@@ -53,10 +54,14 @@ films={}; urls={}
 for id in range(1,7):
  raw=(root/'missions/stage4e/films'/f'chapter-{id}.mp4').read_bytes()
  films[str(id)]=base64.b64encode(raw).decode();urls[str(id)]=write_hashed(f'chapter-{id}.mp4',raw)
+audio_inline={};audio_urls={}
+for key in ('ambient','confirm','message','unlock'):
+ raw=(src/'media'/f'{key}.mp3').read_bytes()
+ audio_inline[key]='data:audio/mpeg;base64,'+base64.b64encode(raw).decode();audio_urls[key]=write_hashed(f'{key}.mp3',raw)
 shell=(src/'shell.html').read_text()
 tags=json.loads((src/'styles/tags.json').read_text());styles=[(src/'styles'/f'{i:02d}.css').read_text() for i in range(len(tags))]
 account=(src/'modules/99-account.js').read_text()
-standalone=core(False,films)
+standalone=core(False,films,audio_inline)
 s=shell
 for i,css in enumerate(styles):s=exactly(s,f'<!-- @STYLE:{i:02d}@ -->',tags[i]+css+'</style>')
 s=exactly(s,'<!-- @CORE@ -->','<script>'+standalone+'</script>')
@@ -64,7 +69,7 @@ s=exactly(s,'<!-- @ACCOUNT@ -->','<script>'+account+'</script>')
 out=root/('NULL_ACCESS_Build_'+version.replace('.','_')+'.html');out.write_text(s)
 
 # Static web edition: immutable hashed CSS/JS/video, scripts deferred in original order.
-bundle=core(True,urls)
+bundle=core(True,urls,audio_urls)
 cssfile=write_hashed('game.css','\n'.join(styles).encode())
 corefile=write_hashed('game.js',bundle.encode())
 accountfile=write_hashed('account.js',account.encode())
@@ -79,7 +84,7 @@ for i in range(1,len(styles)):html=exactly(html,f'<!-- @STYLE:{i:02d}@ -->','')
 html=exactly(html,'<!-- @CORE@ -->',f'<script defer src="{corefile}"></script>')
 html=exactly(html,'<!-- @ACCOUNT@ -->',f'<script defer src="{accountfile}"></script>\n<script defer src="{regfile}"></script>')
 (web/'index.html').write_text(html)
-files=['index.html','manifest.webmanifest',cssfile,corefile,accountfile,regfile,*icons.values()]
+files=['index.html','manifest.webmanifest',cssfile,corefile,accountfile,regfile,*icons.values(),*audio_urls.values()]
 sha=hashlib.sha256(''.join(hashlib.sha256((web/f).read_bytes()).hexdigest() for f in files+list(urls.values())).encode()).hexdigest()[:12]
 sw=(src/'tools/service-worker.js').read_text()
 sw=exactly(sw,'/* @SHELL@ */',compact(files));sw=exactly(sw,'/* @MEDIA@ */',compact(list(urls.values())));sw=exactly(sw,'/* @CACHE_VERSION@ */',json.dumps(version+'-'+sha))
@@ -90,8 +95,8 @@ for f in assets.iterdir():
  if f.is_file() and f.name not in keep:f.unlink()
 def size(path):raw=path.read_bytes();return {'bytes':len(raw),'gzipBytes':len(gzip.compress(raw,mtime=0))}
 initial=[web/f for f in files]
-metrics={'standalone':size(out),'webHTML':size(web/'index.html'),'webInitialShell':{'bytes':sum(size(f)['bytes'] for f in initial),'gzipBytes':sum(size(f)['gzipBytes'] for f in initial)},'lazyVideos':{k:size(web/v) for k,v in urls.items()},'baseline':size(root/'NULL_ACCESS_Build_0_7L.html'),'stage4':size(root/'NULL_ACCESS_Build_0_7M.html') if (root/'NULL_ACCESS_Build_0_7M.html').exists() else None}
-(root/'ux/0.8C').mkdir(parents=True,exist_ok=True)
-(root/'ux/0.8C/size-results.json').write_text(json.dumps(metrics,indent=2)+'\n')
+metrics={'standalone':size(out),'webHTML':size(web/'index.html'),'webInitialShell':{'bytes':sum(size(f)['bytes'] for f in initial),'gzipBytes':sum(size(f)['gzipBytes'] for f in initial)},'audio':{k:size(web/v) for k,v in audio_urls.items()},'lazyVideos':{k:size(web/v) for k,v in urls.items()},'baseline':size(root/'NULL_ACCESS_Build_0_7L.html'),'stage4':size(root/'NULL_ACCESS_Build_0_7M.html') if (root/'NULL_ACCESS_Build_0_7M.html').exists() else None}
+(root/'ux/0.8D').mkdir(parents=True,exist_ok=True)
+(root/'ux/0.8D/size-results.json').write_text(json.dumps(metrics,indent=2)+'\n')
 print('Generated',out.name,web.relative_to(root),'cache version',version+'-'+sha)
 print(json.dumps(metrics,indent=2))
