@@ -1,0 +1,28 @@
+ANIMATION desktop {"old":{"draws":31,"glyphs":16800,"transforms":[[2,0,0,2,0,0]]},"new":{"draws":18,"glyphs":9520,"transforms":[[1.5,0,0,1.5,0,0]]}}
+PASS desktop capped animation work and pixel ratio
+PASS hidden desktop stops matrix
+PASS foreground resumes; closing stops matrix
+ANIMATION mobile {"old":{"draws":31,"glyphs":4620,"transforms":[[2,0,0,2,0,0]]},"new":{"draws":11,"glyphs":680,"transforms":[[1,0,0,1,0,0]]}}
+PASS mobile capped animation work and pixel ratio
+PASS hidden mobile stops matrix
+PASS foreground resumes; closing stops matrix
+PASS reduced-motion setting stops matrix immediately
+PASS standalone plays embedded chapter without network
+PASS standalone cleanup
+PASS web fetches exactly the selected chapter; video stops matrix
+PASS replay reuses blob; closing revokes it
+PASS closing aborts film and rejects stale response
+PASS offline film fallback preserves illustrated caption
+PASS reduced-motion chapter requires explicit playback
+PASS backgrounding pauses active film
+PASS backgrounding aborts pending film
+PASS PWA icon dimensions and manifest
+PASS all hashed assets and original chapter films verified byte-for-byte
+PASS web shell does not inline game or videos; canonical modules exist
+PASS offline shell precaches 12 files including four audio assets, no chapter films
+PASS activation only removes outdated same-scope cache
+PASS requested film remains playable from cache offline
+PASS offline navigation restores game shell
+PASS uncached film safely misses offline cache
+PASS auth/CDN/API, unknown URLs, POST and Range bypass cache
+25 Stage 4/5 focused scenarios passed.

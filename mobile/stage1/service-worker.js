@@ -9,17 +9,30 @@ async function verified(response,spec){
  if(!response.ok||response.status!==200||response.redirected||response.type==='opaque')return false;
  try{return hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===spec.sha256;}catch{return false;}
 }
-async function download(spec,cache){
+// Retain already downloaded immutable media and shell assets across releases.
+// Never trust old cache bytes without validating the new release's digest.
+async function reuse(spec,cache,previous){
+ for(const old of previous){
+  try{const candidate=await old.match(address(spec.path));if(candidate&&await verified(candidate,spec)){await cache.put(address(spec.path),candidate);return true;}}catch{}
+ }
+ return false;
+}
+async function download(spec,cache,previous=[]){
  const url=address(spec.path);
  if(await cache.match(url))return;
+ if(await reuse(spec,cache,previous))return;
  const response=await fetch(new Request(url,{credentials:'same-origin',cache:'reload',redirect:'error'}));
  if(!await verified(response,spec))throw Error('Unexpected asset content: '+spec.path);
  await cache.put(url,response);
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- try{await Promise.all(SHELL.map(f=>download(f,cache)));}
+ const previous=[];
+ try{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)previous.push(await caches.open(key));}catch{}
+ try{await Promise.all(SHELL.map(f=>download(f,cache,previous)));}
  catch(e){await caches.delete(CACHE);throw e;}
+ // Copy optional cached films only; never fetch films as part of installation.
+ await Promise.all(MEDIA.map(f=>reuse(f,cache,previous)));
  // Wait for older clients to close; never forcibly reload an active coding session.
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

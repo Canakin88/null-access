@@ -1,0 +1,26 @@
+PASS no engine loads at startup; both actual generated hosts parse
+PASS Q17 wrong and valid queries reuse SQL engine; four isolated databases close; proof grants no money
+PASS separate submission still completes quest
+PASS practice updates work and are cleared before next query
+PASS academy SQL and campaign share engine but not database
+PASS recovery SQL runner shares module and keeps independent datasets
+PASS SQL warmup does not execute learner code or award proof
+PASS run immediately after preparation is serialized and does not double-load
+PASS late message from a prior job on the same worker cannot validate a fresh run
+PASS stop terminates worker and late proof cannot complete the mission; retry works
+PASS concurrent applications use independent overflow worker, retain only one idle SQL engine
+PASS idle SQL worker is evicted after 90 seconds
+PASS background-idle cleanup discards unused prepared sessions
+PASS prepared Python job uses preloaded interpreter, then retires it before next code execution
+PASS expert Python retains all three independent file datasets
+PASS Python academy route executes and retires single-use worker
+PASS editable mission Python library keeps progress and result protocol
+PASS Python recovery executes solve(path) on independent files
+PASS account switch evicts prepared and cached engine state
+PASS time limit terminates busy session and awards no proof
+PASS failed prepare is retired and gives actionable status
+PASS manual stop also cancels unused preparation
+PASS offline prepare makes no request
+PASS ten identical actual 0.7K versus 0.7N SQL runs: one engine init vs ten, identical visible output
+{"iterations":10,"cold":{"created":10,"terminated":10,"imports":10,"sqlLoads":10,"pyLoads":0,"open":10,"closed":0,"elapsedMs":550.4104910000005},"warm":{"created":1,"terminated":0,"imports":1,"sqlLoads":1,"pyLoads":0,"open":10,"closed":10,"elapsedMs":518.0467469999999},"note":"Actual 0.7K and 0.7N UI + worker code through native SQLite adapter. 0.7K frees practice DB by worker termination; 0.7N calls close for every database. Timings include test-only CPython subprocess overhead; no physical WASM/network timing."}
+24 Stage 3 runtime focused scenarios passed.

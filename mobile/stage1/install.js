@@ -5,7 +5,21 @@ const $=id=>document.getElementById(id),dialog=$('m1Dialog');
 if(!dialog)return;
 const status=$('m1InstallStatus'),install=$('m1Install'),guide=$('m1Instructions'),download=$('m1Download'),storage=$('m1StorageStatus');
 const standalone=matchMedia('(display-mode: standalone)');
-let promptEvent=null,registration=null,registerError=false,installedEvent=false,busy=false,serial=0,last=null,returnFocus=null;
+let promptEvent=null,registration=null,registerError=false,installedEvent=false,busy=false,serial=0,last=null,returnFocus=null,checkingUpdate=false;
+const updateButton=$('qeCheckUpdate'),updateStatus=$('qeUpdateStatus');
+function renderUpdate(message=''){
+ if(!updateButton||!updateStatus)return;
+ updateButton.disabled=checkingUpdate||!registration||navigator.onLine===false||typeof registration.update!=='function';
+ const pending=registration?.waiting,installing=registration?.installing;
+ updateStatus.textContent=message||(pending?'A verified app update is ready. Save your progress, close all open copies of NULL//ACCESS, then reopen. No reinstall or data clearing needed.':installing?'Preparing app files. Keep this connection available. Your current session will not be restarted.':registerError?'Update checks unavailable in this browser. Online play can still work.':navigator.onLine===false?'Offline. Connect to check for a new build.':registration?'No waiting update detected. Check for an update when connected.':'Checking update availability…');
+}
+if(updateButton)updateButton.onclick=async()=>{
+ if(updateButton.disabled||checkingUpdate)return;
+ checkingUpdate=true;renderUpdate('Checking for a newer verified release…');
+ try{await registration.update();renderUpdate();}
+ catch{renderUpdate('Could not check for updates. Your current game and saves were not changed. Try again when connected.');}
+ finally{checkingUpdate=false;updateButton.disabled=!registration||navigator.onLine===false||typeof registration.update!=='function';}
+};
 function installed(){return installedEvent||standalone.matches||navigator.standalone===true;}
 function updateInstall(){
  const active=installed();
@@ -40,21 +54,21 @@ async function refresh(){
  catch(e){if(ticket!==serial)return;last=null;storage.textContent=registerError?'Offline registration unavailable in this browser. Online play remains available.':String(e.message||e);}
  if(ticket===serial)renderStorage();
 }
-function onState(worker){worker?.addEventListener?.('statechange',()=>{if(dialog.open&&worker.state==='activated')void refresh()});}
+function onState(worker){worker?.addEventListener?.('statechange',()=>{renderUpdate();if(dialog.open&&worker.state==='activated')void refresh()});}
 if('serviceWorker' in navigator&&window.isSecureContext){
  const scope=new URL('./',location.href);
  navigator.serviceWorker.register(new URL('sw.js',scope),{scope:scope.href}).then(reg=>{
   registration=reg;onState(reg.installing);onState(reg.waiting);
-  reg.addEventListener('updatefound',()=>onState(reg.installing));
+  reg.addEventListener('updatefound',()=>{onState(reg.installing);renderUpdate();});renderUpdate();
   if(dialog.open)void refresh();
- }).catch(()=>{registerError=true;renderStorage();});
+ }).catch(()=>{registerError=true;renderStorage();renderUpdate();});
 }else{registerError=true;}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;updateInstall();});
 window.addEventListener('appinstalled',()=>{installedEvent=true;promptEvent=null;updateInstall()});
 standalone.addEventListener?.('change',updateInstall);
-window.addEventListener('online',()=>{renderStorage();if(dialog.open)void refresh()});
-window.addEventListener('offline',renderStorage);
-function openDialog(){returnFocus=document.activeElement;updateInstall();renderStorage();if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}void refresh();}
+window.addEventListener('online',()=>{renderStorage();renderUpdate();if(dialog.open)void refresh()});
+window.addEventListener('offline',()=>{renderStorage();renderUpdate()});
+function openDialog(){returnFocus=document.activeElement;updateInstall();renderStorage();renderUpdate();if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}void refresh();}
 $('m1Open').onclick=openDialog;$('m1Settings').onclick=openDialog;
 $('m1Close').onclick=()=>{if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');returnFocus?.focus?.();};
 dialog.addEventListener('close',()=>returnFocus?.focus?.());
@@ -72,5 +86,5 @@ download.onclick=async()=>{
  catch(e){storage.textContent=String(e.message||e);}
  finally{busy=false;renderStorage();}
 };
-updateInstall();renderStorage();
+updateInstall();renderStorage();renderUpdate();
 })();

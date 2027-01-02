@@ -117,12 +117,13 @@ function evidenceSubmitFeedback(m,s,arg){
  // permits exporting earlier lines without retaining thousands of live DOM nodes.
  const p7ScrollbackLimit=400,p7ArchiveLimit=4000;
  let p7Lines=[],p7Log=[],p7Omitted=0;
+ let qeFollowOutput=true;
  function p7FlushTerminal(){
   if(!p7Lines.length)return;
   const t=$('terminal'),batch=p7Lines;p7Lines=[];
   t.append(...batch);
   while(t.children.length>p7ScrollbackLimit)t.removeChild(t.firstElementChild);
-  t.scrollTop=t.scrollHeight;
+  if(qeFollowOutput)t.scrollTop=t.scrollHeight;
  }
  function p7ClearTerminal(resetArchive=false){
   p7Lines=[];$('terminal').replaceChildren();
@@ -143,7 +144,7 @@ function evidenceSubmitFeedback(m,s,arg){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  $('p7ExportTerminal').onclick=p7TerminalExport;
-function printWelcome(){line('NULL//ACCESS terminal v0.8D DEV','info');line('Simulated shell ready. No real network access is available.','dim');line('Type help to view commands, or begin with pwd.','dim');line('');announceMission();}
+function printWelcome(){line('NULL//ACCESS terminal v0.8E DEV','info');line('Simulated shell ready. No real network access is available.','dim');line('Type help to view commands, or begin with pwd.','dim');line('');announceMission();}
 function announceMission(){const m=active();toast('NEW OPERATION // LEVEL '+String(m.level).padStart(2,'0'),m.title+' — '+m.desc,'mission');if(!save.bonuses.includes(m.level))toast('BONUS OBJECTIVE AVAILABLE',m.bonusTitle+' · Earn an extra $'+m.bonus,'bonus');line('NEW OPERATION // LEVEL '+String(m.level).padStart(2,'0')+': '+m.title,'info');line(m.desc,'dim');if(m.brief)line('BRIEFING // '+m.brief,'dim');line('HINT AVAILABLE: type hint for a graduated clue; repeat it for a more direct hint.','warn');m.steps.forEach((x,i)=>line('['+(x.test(save.states[m.level]||{})?'✓':' ')+'] '+(i+1)+'. '+uiObjectiveLabel(m,x)));line('BONUS: '+m.bonusTitle+' (+$'+m.bonus+')','warn');line('');}
 function toast(title,message,type='mission'){uiToast(title,message,type)}
 function currentSteps(){return active().steps}

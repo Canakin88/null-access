@@ -1,8 +1,8 @@
 // NULL//OS Stage 4A. Presentation-only state; the campaign/save schema is untouched.
 const UI_PREF_KEY='nullaccess_07_ui_device';
-const uiDefaults={scale:'100',motion:'system',ticker:'live',codeTab:false};
+const uiDefaults={scale:'100',motion:'system',ticker:'live',codeTab:false,contrast:'standard',focus:false,wrap:true};
 let uiPrefs={...uiDefaults};
-try{const p=JSON.parse(localStorage.getItem(UI_PREF_KEY)||'null');if(p&&typeof p==='object'){if(['100','115','130','150'].includes(p.scale))uiPrefs.scale=p.scale;if(['system','reduce'].includes(p.motion))uiPrefs.motion=p.motion;if(['live','paused'].includes(p.ticker))uiPrefs.ticker=p.ticker;if(typeof p.codeTab==='boolean')uiPrefs.codeTab=p.codeTab;}}catch{}
+try{const p=JSON.parse(localStorage.getItem(UI_PREF_KEY)||'null');if(p&&typeof p==='object'){if(['100','115','130','150'].includes(p.scale))uiPrefs.scale=p.scale;if(['system','reduce'].includes(p.motion))uiPrefs.motion=p.motion;if(['live','paused'].includes(p.ticker))uiPrefs.ticker=p.ticker;if(typeof p.codeTab==='boolean')uiPrefs.codeTab=p.codeTab;if(['standard','high'].includes(p.contrast))uiPrefs.contrast=p.contrast;if(typeof p.focus==='boolean')uiPrefs.focus=p.focus;if(typeof p.wrap==='boolean')uiPrefs.wrap=p.wrap;}}catch{}
 const uiGroups=[
  ['Operations',[['desktop','Mission Control'],['game','Terminal'],['tasks','Missions'],['contracts','Contracts']]],
  ['Investigation',[['campaign','Investigation & Finance'],['bank','NULL//BANK'],['mailbox','Mission Mailbox'],['securechat','Secure Chat']]],
@@ -226,6 +226,7 @@ function uiRenderDock(){
  }
 }
 function uiMarkNav(view){
+ document.body.dataset.qeWork=(view==='game'||view==='studio')?'true':'false';
  const core=['desktop','game','tasks','studio','campaign'];
  document.querySelectorAll('[data-ui-primary]').forEach(el=>{
   const id=el.dataset.uiPrimary,selected=id===view||(id==='desktop'&&view==='tasks'&&el.dataset.uiMobile==='1');
@@ -352,7 +353,9 @@ function uiResetPresentation(){
  uiChapter='active';uiDocked='desktop';uiBonusHint=null;uiNotices=[];uiUnread=0;uiRenderNotices();
 }
 function uiApplyPrefs(write=false){
- const ds=document.body.dataset;ds.uiScale=uiPrefs.scale;ds.uiMotion=uiPrefs.motion;ds.uiTicker=uiPrefs.ticker;
+ const ds=document.body.dataset;ds.uiScale=uiPrefs.scale;ds.uiMotion=uiPrefs.motion;ds.uiTicker=uiPrefs.ticker;ds.qeContrast=uiPrefs.contrast;ds.qeFocus=String(uiPrefs.focus);ds.qeWrap=String(uiPrefs.wrap);
+ $('qeContrast').value=uiPrefs.contrast;$('qeFocusPref').checked=uiPrefs.focus;$('qeWrap').checked=uiPrefs.wrap;
+ for(const id of ['qeTermFocus','qeCodeFocus'])$(id).setAttribute('aria-pressed',String(uiPrefs.focus));
  $('uiScale').value=uiPrefs.scale;$('uiMotion').value=uiPrefs.motion;$('uiTicker').value=uiPrefs.ticker;$('uiCodeTab').checked=uiPrefs.codeTab;
  const paused=uiPrefs.ticker==='paused';$('uiTickerToggle').textContent=paused?'Resume feed':'Pause feed';$('uiTickerToggle').setAttribute('aria-pressed',String(paused));
  $('storyMotion').textContent=uiPrefs.motion==='reduce'?'Use system motion setting':'Reduce motion';
@@ -408,6 +411,13 @@ function uiInit(){
  $('uiTermComplete').onclick=uiCompleteCommand;$('uiTermPrev').onclick=()=>uiHistory(-1);$('uiTermNext').onclick=()=>uiHistory(1);
  document.querySelectorAll('[data-ui-insert]').forEach(b=>b.onclick=()=>uiInsert($('command'),b.dataset.uiInsert));
  document.querySelectorAll('[data-ui-code]').forEach(b=>b.onclick=()=>uiInsert($('stCode'),b.dataset.uiCode==='indent'?'    ':b.dataset.uiCode));
+ $('qeContrast').onchange=e=>{uiPrefs.contrast=e.target.value==='high'?'high':'standard';uiApplyPrefs(true);};
+ $('qeFocusPref').onchange=e=>{uiPrefs.focus=!!e.target.checked;uiApplyPrefs(true);};
+ $('qeWrap').onchange=e=>{uiPrefs.wrap=!!e.target.checked;uiApplyPrefs(true);};
+ for(const id of ['qeTermFocus','qeCodeFocus'])$(id).onclick=()=>{uiPrefs.focus=!uiPrefs.focus;uiApplyPrefs(true);};
+ $('qeFollow').onclick=()=>{qeFollowOutput=!qeFollowOutput;$('qeFollow').setAttribute('aria-pressed',String(qeFollowOutput));if(qeFollowOutput)$('terminal').scrollTop=$('terminal').scrollHeight;};
+ $('qeLatest').onclick=()=>{$('terminal').scrollTop=$('terminal').scrollHeight;};
+ $('qeClearDraft').onclick=()=>{$('command').value='';c8CloseComplete();historyCursor=save.commands.length;$('command').focus();};
  $('uiScale').onchange=e=>{uiPrefs.scale=e.target.value;uiApplyPrefs(true);};
  $('uiMotion').onchange=e=>uiSetMotion(e.target.value);
  $('uiTicker').onchange=e=>{uiPrefs.ticker=e.target.value;uiApplyPrefs(true);};

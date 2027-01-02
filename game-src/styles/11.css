@@ -83,3 +83,34 @@
 @media(max-width:360px){#imAudioToggle{font-size:.67em;padding:5px}}
 body[data-ui-motion=reduce] .im-reveal{animation:none}
 @media(prefers-reduced-motion:reduce){.im-reveal{animation:none}}
+
+/* 0.8E: opt-in readability/workspace controls; no effect outside active work apps. */
+.qe-logbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.qe-logbar button{font-size:.82em;min-height:44px;padding:8px 11px}
+.qe-logbar button[aria-pressed=true],#qeCodeFocus[aria-pressed=true]{border:2px solid var(--green)}
+body[data-qe-wrap=true] #terminal .line{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+body[data-qe-wrap=false] #terminal .line{white-space:pre;overflow-wrap:normal;word-break:normal}
+body[data-qe-focus=true][data-qe-work=true] .ticker,body[data-qe-focus=true][data-qe-work=true] .rightcol{display:none!important}
+@media(min-width:851px) and (pointer:fine),(min-width:1101px){body[data-qe-focus=true][data-qe-work=true] .layout{grid-template-columns:minmax(154px,194px) minmax(0,1fr)}}
+body[data-qe-contrast=high]{--bg:#060a0e;--panel:#0a1119;--panel2:#14222c;--line:#8295a1;--text:#fff;--muted:#d6e3ec;--green:#8affc1;--cyan:#a1eaff;--amber:#ffdc91;--red:#ff9eaf;--violet:#dfc5ff}
+body[data-qe-contrast=high] :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+body[data-qe-contrast=high] .nav button.active,body[data-qe-contrast=high] #uiMobileNav button[aria-current=page]{border:2px solid var(--green)}
+body[data-qe-contrast=high] .dim{opacity:1;color:var(--muted)}
+body[data-qe-contrast=high] .screen{color:var(--text);background:#03080a}
+body[data-qe-contrast=high] .line.info{color:var(--cyan)}body[data-qe-contrast=high] .line.warn{color:var(--amber)}body[data-qe-contrast=high] .line.error{color:var(--red)}
+/* Mobile keeps the build label visible, and allows header controls to wrap instead of squeezing the brand. */
+@media(max-width:850px),(pointer:coarse) and (max-width:1100px){
+ .top{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "finance" "actions";gap:5px}
+ .brand-block{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;min-width:0}
+ .brand-sub{display:block;font-size:.7em}
+ .header-actions{justify-content:flex-start;gap:5px}
+ .header-actions #accountOpen{max-width:none;flex:0 1 auto}
+ .qe-logbar{padding:7px 9px;gap:5px}.qe-logbar button{flex:1 1 auto;min-width:0;white-space:normal}
+ #uiWorkspace,#commandForm,.code-shell{scroll-margin-block:16px 95px}
+}
+@media(max-width:360px){.brand-sub{font-size:.68em}.qe-logbar button{font-size:.74em;padding-inline:6px}}
+@media(max-height:500px) and (max-width:850px), (max-height:500px) and (pointer:coarse) and (max-width:1100px){
+ .top{position:relative}#uiMobileNav{position:static}.shell{padding-bottom:10px}
+}
+@media(max-width:850px),(pointer:coarse) and (max-width:1100px){body[data-qe-focus=true][data-qe-work=true] .top{position:relative}}
+@media(min-width:481px) and (max-width:850px){.top{grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-areas:"brand actions" "finance finance"}.header-actions{justify-content:flex-end}}

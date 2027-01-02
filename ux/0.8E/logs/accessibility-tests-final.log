@@ -1,0 +1,10 @@
+PASS New and historic saves retain standard visuals, auto-follow and no forced focus mode
+PASS High contrast, wrap and focus preferences are device-local and never update save payload
+PASS Focus mode applies only to actual Terminal/Code Studio views, never Finance or Mission Control
+PASS Preferences survive reload and mobile layout; reset restores standard display
+PASS Invalid preference fields fall back safely
+PASS Follow output can pause during real commands; Latest jumps without changing follow, resume works
+PASS Clear input discards only unsent text, not history, objective flags, money or terminal output
+PASS Quest 1 still settles through actual validator with new controls enabled
+PASS Semantic controls, wrapping, visible build identifier and short-viewport styles present
+9 accessibility and workspace scenarios passed (simulated DOM).
